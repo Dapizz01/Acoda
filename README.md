@@ -38,8 +38,8 @@ Official implementation of the paper: **"ACODA: Adversarial Code Obfuscation for
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/yourusername/ACODA.git
-cd ACODA
+git clone https://github.com/security-pride/Acoda.git
+cd Acoda
 
 ```
 
@@ -78,13 +78,13 @@ python main.py --sample-count 100 --processes 2
 
 ### Parameters
 
-| Argument | Description | Default |
-| --- | --- | --- |
-| `--start-idx` | Starting index in the dataset | 0 |
-| `--sample-count` | Number of samples to process | 100 |
-| `--generations` | Number of GA iterations (set in `main.py`) | 2 
-| `--processes` | Number of parallel worker processes | 1 |
-| `--dataset-path` | Path to the dataset file | datasets/raw_datasets.jsonl |
+| Argument         | Description                                | Default                     |
+| ---------------- | ------------------------------------------ | --------------------------- |
+| `--start-idx`    | Starting index in the dataset              | 0                           |
+| `--sample-count` | Number of samples to process               | 100                         |
+| `--generations`  | Number of GA iterations (set in `main.py`) | 2                           |
+| `--processes`    | Number of parallel worker processes        | 1                           |
+| `--dataset-path` | Path to the dataset file                   | datasets/raw_datasets.jsonl |
 
 ### Output Structure
 
@@ -99,21 +99,16 @@ The results are stored in the `results/` directory:
 
 ACODA operates in an automated loop:
 
-1. 
-**Initialization:** Generates an initial population of obfuscated code using single-method "genes". 
+1. **Initialization:** Generates an initial population of obfuscated code using single-method "genes". 
 
 
-2. 
-**Deobfuscation:** Challenges target LLMs (DeepSeek, Llama, Gemma) to analyze the code. 
+2. **Deobfuscation:** Challenges target LLMs (DeepSeek, Llama, Gemma) to analyze the code. 
 
 
-3. 
-**Quantitative Analysis:** Calculates the **Adversarial Score (AdvS)** based on syntax/semantic errors and code complexity. 
+3. **Quantitative Analysis:** Calculates the **Adversarial Score (AdvS)** based on syntax/semantic errors and code complexity. 
 
 
-4. 
-**Evolution:** Selects the top 15% individuals for crossover to produce the next generation. 
-
+4. **Evolution:** Selects the top 15% individuals for crossover to produce the next generation. 
 
 
 ---
