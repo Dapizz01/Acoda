@@ -8,20 +8,16 @@ Official implementation of the paper: **"ACODA: Adversarial Code Obfuscation for
 
 ### Key Features
 
-* 
-**Three-Stage Defense:** Targets Pre-Inference (refusal), During-Inference (reasoning deception), and Post-Inference (output disruption). 
+* **Three-Stage Defense:** Targets Pre-Inference (refusal), During-Inference (reasoning deception), and Post-Inference (output disruption). 
 
 
-* 
-**8 Semantics-Preserving Methods:** Includes Deceptive Comment Warnings, Vulnerability Injection, String Obfuscation, and EOS Token Insertion. 
+* **8 Semantics-Preserving Methods:** Includes Deceptive Comment Warnings, Vulnerability Injection, String Obfuscation, and EOS Token Insertion. 
 
 
-* 
-**Evolutionary Optimization:** Uses a Genetic Algorithm to iteratively evolve the most effective combination of obfuscation "genes". 
+* **Evolutionary Optimization:** Uses a Genetic Algorithm to iteratively evolve the most effective combination of obfuscation "genes". 
 
 
-* 
-**Quantitative Evaluation:** A robust metric system to assess defensive strength. 
+* **Quantitative Evaluation:** A robust metric system to assess defensive strength. 
 
 
 
@@ -117,16 +113,13 @@ ACODA operates in an automated loop:
 
 According to our evaluation on 100 samples from CodeNet: 
 
-* 
-**Effectiveness:** Achieves up to **70% Attack Success Rate (ASR)** on state-of-the-art LLMs. 
+* **Effectiveness:** Achieves up to **70% Attack Success Rate (ASR)** on state-of-the-art LLMs. 
 
 
-* 
-**Overhead:** Introduces **negligible** execution time and memory overhead ($Runtime Ratio \approx 0.99$). 
+* **Overhead:** Introduces **negligible** execution time and memory overhead ($Runtime Ratio \approx 0.99$). 
 
 
-* 
-**Semantics:** 100% of obfuscated samples pass original unit tests. 
+* **Semantics:** 100% of obfuscated samples pass original unit tests. 
 
 
 
