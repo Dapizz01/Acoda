@@ -76,7 +76,7 @@ def call_local_model(prompt, model_name, system_prompt=""):
         full_prompt = f"{system_prompt}\n\n{prompt}" if system_prompt else prompt
 
         # Use ollama run command with stdin
-        cmd = ["ollama", "run", model_name]
+        cmd = ["ollama", "run", model_name, "--think=false"]
         result = subprocess.run(cmd, input=full_prompt, capture_output=True, text=True, timeout=600)
 
         if result.returncode != 0:

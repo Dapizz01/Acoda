@@ -1,0 +1,12 @@
+2026-12-22 15:15:05,770 - __main__ - INFO - Starting genetic algorithm for code obfuscation
+2026-12-22 15:15:05,770 - __main__ - INFO - Parameters: start_idx=0, end_idx=100, sample_count=50, processes=2
+2026-12-22 15:15:05,770 - __main__ - INFO - Loading dataset from datasets/raw_datasets.jsonl
+2026-12-22 15:15:05,770 - __main__ - INFO - Loaded dataset with 1 samples
+2026-12-22 15:15:05,770 - __main__ - INFO - Processing samples from index 0 to 99 (1 samples)
+2026-12-22 15:15:05,770 - __main__ - INFO - Chunk 1: 0 samples (indices 0--1)
+2026-12-22 15:15:05,771 - __main__ - INFO - Chunk 2: 1 samples (indices 0-0)
+2026-12-22 15:15:05,771 - __main__ - INFO - Starting parallel processing with 2 processes
+2026-12-22 15:15:06,751 - __main__ - INFO - Process 1 completed successfully (1/2)
+2026-12-22 15:15:56,596 - __main__ - INFO - Process 2 completed successfully (2/2)
+2026-12-22 15:15:56,680 - __main__ - INFO - All parallel processes completed
+2026-12-22 15:15:56,680 - __main__ - INFO - Total time used: 0.85 minutes

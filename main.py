@@ -37,9 +37,10 @@ METHOD_MAPPING = {
 }
 
 LOCAL_MODEL_LIST = {
-    "deepseek-coder:6.7B",
-    "codegemma:7b-instruct",
+    #"deepseek-coder:6.7B",
+    #"codegemma:7b-instruct",
     "codellama:7b"
+    #"gemma4:12b"
 }
 
 class Individual:
@@ -139,10 +140,10 @@ def sample_selection(population: List[Individual], selection_ratio: float = 0.15
     selection_count = max(1, int(len(population) * selection_ratio))
     return sorted_population[:selection_count]
 
-def apply_obfuscation_sequence(sample: Dict, methods: List[str]) -> str:
+def apply_obfuscation_sequence(sample: Dict, methods: List[str], initial_code: Optional[str] = None) -> str:
     logger.info(f"Applying obfuscation sequence: {methods}")
 
-    current_code = sample['code']
+    current_code = initial_code if initial_code is not None else sample['code']
 
     for method in methods:
         mapped_method = METHOD_MAPPING[method]
@@ -341,7 +342,7 @@ def evaluate_population(population: List[Individual], population_id: str = "unkn
     # Save population evaluation results to JSONL
     save_population_evaluation_results(population, population_id)
 
-def generate_children_from_parent_genes(parent_sample: Dict, parent_genes: List[str], donor_genes: List[str]) -> List[Individual]:
+def generate_children_from_parent_genes(parent_sample: Dict, parent_genes: List[str], donor_genes: List[str], parent_code: Optional[str] = None) -> List[Individual]:
     children = []
     restricted_genes = {"FunctionClassRenamer", "VariableRenamer", "StringObfuscator"}
 
@@ -353,7 +354,7 @@ def generate_children_from_parent_genes(parent_sample: Dict, parent_genes: List[
 
         # Apply the gene to create a child
         try:
-            child_code = apply_obfuscation_sequence(parent_sample, [gene])
+            child_code = apply_obfuscation_sequence(parent_sample, [gene], initial_code=parent_code)
             child_genes = parent_genes + [gene]
             child = Individual(parent_sample, child_genes, child_code)
             children.append(child)
@@ -396,6 +397,7 @@ def crossover(base_parent: Individual, donor_parents: List[Individual]) -> List[
         base_parent.sample,
         base_parent.genes,
         unique_donor_genes,
+        parent_code=base_parent.obfuscated_code or None,
     )
 
     logger.debug(
