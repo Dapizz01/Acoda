@@ -55,8 +55,10 @@ ollama pull codegemma:7b
 
 ```
 
-
-
+4. Install the Docker container:
+```bash
+docker pull python:3.9-slim
+```
 ---
 
 ## 🚀 Usage

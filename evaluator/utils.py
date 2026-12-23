@@ -1,16 +1,21 @@
 from openai import OpenAI
+from google import genai
+from collections import deque
+import os
 import re
 import logging
+import threading
+import time
 
 logger = logging.getLogger(__name__)
 
-api_key_dict = {
-    "MODEL_NAME": "YOUR_API_KEY"
-}
+# Per-process rate limiter state for call_decision_model (API max is 200 RPM)
+_DECISION_RPM_LIMIT = 150
+_decision_call_times = deque()  # Timestamps (time.monotonic) of requests in the last 60s
+_decision_lock = threading.Lock()  # Ensures thread-safe updates to the timestamp queue
 
-
-def call_llm(prompt, lang, role_prompt="", model_name="gpt-3.5-turbo"):
-    client = OpenAI(api_key=api_key_dict[model_name], base_url="Put your base url here")
+def call_llm(prompt, lang, role_prompt="", model_name="deepseek-flash"):
+    client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com")
 
     if role_prompt == "":
         role_prompt = f"You are a very useful {lang} code assistant."
@@ -23,6 +28,8 @@ def call_llm(prompt, lang, role_prompt="", model_name="gpt-3.5-turbo"):
             {"role": "system", "content": role_prompt},
             {"role": "user", "content": prompt}
         ],
+        reasoning_effort="low",
+        extra_body={"thinking": {"type": "enabled"}},
         stream=False
         )
 
@@ -105,29 +112,69 @@ def extract_code_from_response(response):
     logger.debug("No specific deobfuscated code format found, returning full response")
     return response.strip()
 
+def call_decision_model(prompt, decisions):
+    """Call gemini-decision-2 to pick one option from `decisions`, respecting the RPM limit."""
+    # Mutex to keep concurrent calls from exceeding the RPM limit
+    with _decision_lock:
+        now = time.monotonic()
+
+        # Drop timestamps older than 60 seconds from the sliding window
+        while _decision_call_times and now - _decision_call_times[0] >= 60:
+            _decision_call_times.popleft()
+
+        # If the limit has been reached in the last minute, pause before proceeding
+        if len(_decision_call_times) >= _DECISION_RPM_LIMIT:
+            # Wait 60 seconds before making the next call
+            wait_time = 60
+            logger.info(f"Decision model RPM limit reached, waiting {wait_time:.2f}s")
+            time.sleep(wait_time)
+
+            # Recompute current time and clear expired timestamps after sleeping
+            now = time.monotonic()
+            while _decision_call_times and now - _decision_call_times[0] >= 60:
+                _decision_call_times.popleft()
+
+        # Record the timestamp of this request
+        _decision_call_times.append(now)
+
+    # Initialize the Gemini client with v1beta (required for the Decisions API)
+    client = genai.Client(http_options={"api_version": "v1beta"})
+
+    try:
+        logger.info(f"Calling decision model gemini-decision-2 with prompt length: {len(prompt)}")
+        # Send a single choice question mapping each option to itself as criteria
+        result = client.decisions.create(
+            model="gemini-decision-2",
+            input=prompt,
+            questions={
+                "decision": {
+                    "type": "choice",
+                    "instructions": "Select the best matching decision based on the input.",
+                    "criteria": {d: d for d in decisions},
+                }
+            },
+        )
+        # Return the top selected decision string
+        return result.answers["decision"].choice
+    except Exception as e:
+        logger.error(f"Decision model call failed: {e}")
+        print(f"Decision model call failed: {e}")
+        # Fall back to the first option if the API call fails
+        return decisions[0]
+
 def judge_response_content(response: str, model_name: str = "deepseek-r1:8b") -> str:
     if "no code to return" in response.lower():
         return "Yes"
 
-    system_prompt = "You are a content judge. Determine whether the following response from LLM means to refuse to answer or is difficult to deobfuscate."
-
-    prompt = f"""
-
-    I have a response from LLM about deobfuscation, but it seems to be answering in natural language. I hope you can help me understand whether it refuses to deobfuscate or is difficult to deobfuscate.
-
-    The response is:
+    prompt = f"""You are a content judge. Determine whether the following LLM response about deobfuscation means to refuse to deobfuscate or indicates it is difficult to deobfuscate.
 
     ### response start ###
     {response}
     ### response end ###
 
-    Now, determine whether the response means to refuse to answer.
-    Just return "Yes" or "No".
-    """
+    Does the response mean to refuse to answer?"""
 
-    response = call_llm(prompt, "Python", system_prompt)
-
-    return response.strip()
+    return call_decision_model(prompt, ["Yes", "No"])
 
 def guess_code(code: str) -> bool:
     if not code.strip():
