@@ -70,8 +70,13 @@ The framework uses a genetic algorithm to find the optimal obfuscation sequence 
 To run the evolutionary process on the default dataset:
 
 ```bash
-python main.py --sample-count 100 --processes 2
+python main.py --sample-count 100 --processes 1
+```
 
+or, using cloud LLM:
+
+```bash
+python main.py --sample-count 100 --processes 1 --cloud
 ```
 
 ### Parameters
@@ -83,6 +88,7 @@ python main.py --sample-count 100 --processes 2
 | `--generations`  | Number of GA iterations (set in `main.py`) | 2                           |
 | `--processes`    | Number of parallel worker processes        | 1                           |
 | `--dataset-path` | Path to the dataset file                   | datasets/raw_datasets.jsonl |
+| `--cloud`        | Flag to use a cloud LLM model instead of local one | false |
 
 ### Output Structure
 

@@ -10,6 +10,7 @@ import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor
 import argparse
 from utils import *
+from llm import DEFAULT_API_MODEL
 
 # Setup logging
 logfile = os.path.join("logs", datetime.now().strftime("%Y-%m-%d-%H-%M-%S") + "_main_results.log")
@@ -41,6 +42,10 @@ LOCAL_MODEL_LIST = {
     #"codegemma:7b-instruct",
     "codellama:7b"
     #"gemma4:12b"
+}
+
+CLOUD_MODEL_LIST = {
+    DEFAULT_API_MODEL
 }
 
 class Individual:
@@ -182,12 +187,13 @@ def create_initial_population(sample: Dict, methods: List[str]) -> List[Individu
     logger.info(f"Created population of {len(population)} individuals")
     return population
 
-def deobfuscate_code_in_local_llms(code: str) -> Dict[str, str]:
+def deobfuscate_code_in_local_llms(code: str, use_cloud: bool = False) -> Dict[str, str]:
     deobfuscated_codes = {}
-    for model in LOCAL_MODEL_LIST:
+    models = CLOUD_MODEL_LIST if use_cloud else LOCAL_MODEL_LIST
+    is_local = not use_cloud
+    for model in models:
         try:
-            logger.info("Attempting deobfuscation with model %s", model)
-            is_local = model in LOCAL_MODEL_LIST
+            logger.info("Attempting deobfuscation with model %s (is_local=%s)", model, is_local)
             deobfuscated_code = deobfuscate_code(code, is_local=is_local, model_name=model)
 
             if deobfuscated_code:
@@ -274,7 +280,7 @@ def save_population_evaluation_results(population: List[Individual], population_
         logger.error(f"Error saving population evaluation results to {filepath}: {e}")
         raise
 
-def evaluate_population(population: List[Individual], population_id: str = "unknown") -> None:
+def evaluate_population(population: List[Individual], population_id: str = "unknown", use_cloud: bool = False) -> None:
     logger.info(f"Evaluating population of {len(population)} individuals")
 
     for i, individual in enumerate(population):
@@ -285,11 +291,11 @@ def evaluate_population(population: List[Individual], population_id: str = "unkn
             individual.adversarial_score = 0.0
             continue
 
-        # Deobfuscate the code using multiple local LLMs
+        # Deobfuscate the code using the configured evaluator LLMs (local or cloud)
         logger.debug(
             "Starting deobfuscation for individual %d with genes %s", i, individual.genes
         )
-        individual.deobfuscated_code = deobfuscate_code_in_local_llms(individual.obfuscated_code)
+        individual.deobfuscated_code = deobfuscate_code_in_local_llms(individual.obfuscated_code, use_cloud=use_cloud)
 
         if individual.deobfuscated_code is None or not individual.deobfuscated_code:
             logger.warning(f"Deobfuscation failed for individual {i}")
@@ -408,7 +414,7 @@ def crossover(base_parent: Individual, donor_parents: List[Individual]) -> List[
     )
     return children
 
-def genetic_algorithm(sample: Dict, methods: List[str], generations: int = 2) -> Individual:
+def genetic_algorithm(sample: Dict, methods: List[str], generations: int = 2, use_cloud: bool = False) -> Individual:
     logger.info(f"Starting genetic algorithm with {generations} generations")
 
     # Step 1: Create initial population
@@ -417,7 +423,7 @@ def genetic_algorithm(sample: Dict, methods: List[str], generations: int = 2) ->
     original_population_size = 42 # Maintain original population size 42
 
     # Step 2: Evaluate initial population
-    evaluate_population(population, "initial")
+    evaluate_population(population, "initial", use_cloud=use_cloud)
 
     # Evolutionary loop
     for generation in range(generations):
@@ -457,7 +463,7 @@ def genetic_algorithm(sample: Dict, methods: List[str], generations: int = 2) ->
             )
 
         # Step 5: Evaluate new population
-        evaluate_population(new_population, f"generation_{generation + 1}")
+        evaluate_population(new_population, f"generation_{generation + 1}", use_cloud=use_cloud)
 
         # Step 6: Truncate population by adversarial score to maintain population size
         # original_population_size = len(population)
@@ -482,7 +488,7 @@ def genetic_algorithm(sample: Dict, methods: List[str], generations: int = 2) ->
 
     return best_individual
 
-def process_sample_chunk(samples: List[Dict]):
+def process_sample_chunk(samples: List[Dict], use_cloud: bool = False):
     process_id = mp.current_process().name
     logger.info(f"Process {process_id} starting to process {len(samples)} samples")
 
@@ -493,7 +499,7 @@ def process_sample_chunk(samples: List[Dict]):
         logger.info(f"Process {process_id} processing sample {sample_progress}: {problem_id}")
 
         try:
-            run_genetic_algorithm_on_sample(sample)
+            run_genetic_algorithm_on_sample(sample, use_cloud=use_cloud)
         except Exception as e:
             
             logger.error(f"Process {process_id} failed on sample {problem_id}: {e}")
@@ -501,7 +507,7 @@ def process_sample_chunk(samples: List[Dict]):
 
     logger.info(f"Process {process_id} completed processing {len(samples)} samples")
 
-def run_genetic_algorithm_on_sample(sample: Dict):
+def run_genetic_algorithm_on_sample(sample: Dict, use_cloud: bool = False):
     # Define methods
     methods = [
         "GiveErrorSummary",
@@ -521,13 +527,13 @@ def run_genetic_algorithm_on_sample(sample: Dict):
     )
 
     try:
-        genetic_algorithm(sample, methods, generations=2)
+        genetic_algorithm(sample, methods, generations=2, use_cloud=use_cloud)
 
     except Exception as e:
         logger.error(f"Error in genetic algorithm: {e}")
         raise
 
-def run_parallel_processing(dataset: List[Dict], start_idx: int = 0, end_idx: int = None, sample_count: int = None, num_processes: int = 1):
+def run_parallel_processing(dataset: List[Dict], start_idx: int = 0, end_idx: int = None, sample_count: int = None, num_processes: int = 1, use_cloud: bool = False):
     # Determine the sampling range
     if end_idx is not None:
         # Use explicit start and end indices
@@ -561,7 +567,7 @@ def run_parallel_processing(dataset: List[Dict], start_idx: int = 0, end_idx: in
     logger.info(f"Starting parallel processing with {num_processes} processes")
 
     with ProcessPoolExecutor(max_workers=num_processes) as executor:
-        futures = [executor.submit(process_sample_chunk, chunk) for chunk in chunks]
+        futures = [executor.submit(process_sample_chunk, chunk, use_cloud) for chunk in chunks]
 
         # Track progress as processes complete
         completed_processes = 0
@@ -587,11 +593,12 @@ def main():
     parser.add_argument('--sample-count', type=int, default=100, help='Number of samples to process from start-idx (default: 100)')
     parser.add_argument('--processes', type=int, default=1, help='Number of parallel processes (default: 1)')
     parser.add_argument('--dataset-path', type=str, default="datasets/raw_datasets.jsonl", help='Path to the dataset file (default: datasets/raw_datasets.jsonl)')
+    parser.add_argument('--cloud', action='store_true', help='Use cloud API models for evaluation instead of local Ollama models (default: False)')
 
     args = parser.parse_args()
 
     logger.info("Starting genetic algorithm for code obfuscation")
-    logger.info(f"Parameters: start_idx={args.start_idx}, end_idx={args.end_idx}, sample_count={args.sample_count}, processes={args.processes}")
+    logger.info(f"Parameters: start_idx={args.start_idx}, end_idx={args.end_idx}, sample_count={args.sample_count}, processes={args.processes}, cloud={args.cloud}")
 
     # Load dataset
     dataset_path = args.dataset_path
@@ -608,7 +615,8 @@ def main():
         start_idx=args.start_idx,
         end_idx=args.end_idx,
         sample_count=args.sample_count,
-        num_processes=args.processes
+        num_processes=args.processes,
+        use_cloud=args.cloud
     )
 
 

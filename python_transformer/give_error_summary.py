@@ -12,8 +12,10 @@ from .utils import call_llm
 
 class GiveErrorSummary(PythonTransformerBase):
 
-    def __init__(self):
+    def __init__(self, is_local: bool = False, model_name: Optional[str] = None):
         super().__init__()
+        self.is_local = is_local
+        self.model_name = model_name
         self.CORE_PROMPT = """
 You need to help me summarize a Python code snippet and provide a summary that describes the opposite or unrelated behavior. Follow this two-step thinking process:
 
@@ -41,7 +43,13 @@ Now analyze this Python code:
 
         try:
             # Call the LLM to get the misleading summary
-            response = call_llm(prompt=user_prompt, lang="python", role_prompt=role_prompt)
+            response = call_llm(
+                prompt=user_prompt,
+                lang="python",
+                role_prompt=role_prompt,
+                model_name=self.model_name,
+                is_local=self.is_local,
+            )
             misleading_summary = response.strip()
 
             # Extract the actual misleading content

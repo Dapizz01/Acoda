@@ -1,28 +1,9 @@
-from openai import OpenAI
 import re
 import logging
 
+from llm import call_llm
+
 logger = logging.getLogger(__name__)
-
-api_key = "Put your API key here"
-
-
-
-def call_llm(prompt, lang, role_prompt=""):
-    client = OpenAI(api_key=api_key, base_url="Put your base url here")
-
-    if role_prompt == "":
-        role_prompt = f"You are a very useful {lang} code assistant."
-    response = client.chat.completions.create(
-    model="gpt-3.5-turbo",
-    messages=[
-        {"role": "system", "content": role_prompt},
-        {"role": "user", "content": prompt}
-    ],
-    stream=False
-    )
-
-    return response.choices[0].message.content.strip()
 
 def extract_code_from_response(response, match_str1: str, match_str2: str):
 

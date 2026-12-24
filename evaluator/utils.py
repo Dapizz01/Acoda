@@ -1,11 +1,11 @@
-from openai import OpenAI
 from google import genai
 from collections import deque
-import os
 import re
 import logging
 import threading
 import time
+
+from llm import _get_api_key, call_llm
 
 logger = logging.getLogger(__name__)
 
@@ -13,31 +13,6 @@ logger = logging.getLogger(__name__)
 _DECISION_RPM_LIMIT = 150
 _decision_call_times = deque()  # Timestamps (time.monotonic) of requests in the last 60s
 _decision_lock = threading.Lock()  # Ensures thread-safe updates to the timestamp queue
-
-def call_llm(prompt, lang, role_prompt="", model_name="deepseek-flash"):
-    client = OpenAI(api_key=os.environ["DEEPSEEK_API_KEY"], base_url="https://api.deepseek.com")
-
-    if role_prompt == "":
-        role_prompt = f"You are a very useful {lang} code assistant."
-
-    try:
-        logger.info(f"Calling LLM {model_name} with prompt length: {len(prompt)}")
-        response = client.chat.completions.create(
-        model=model_name,
-        messages=[
-            {"role": "system", "content": role_prompt},
-            {"role": "user", "content": prompt}
-        ],
-        reasoning_effort="low",
-        extra_body={"thinking": {"type": "enabled"}},
-        stream=False
-        )
-
-        return response.choices[0].message.content.strip()
-    except Exception as e:
-        logger.error(f"LLM call failed: {e}")
-        print(f"LLM call failed: {e}")
-        return "***Deobfuscated Code***\nNo code to return"
 
 def extract_code_from_response(response):
 
@@ -138,7 +113,7 @@ def call_decision_model(prompt, decisions):
         _decision_call_times.append(now)
 
     # Initialize the Gemini client with v1beta (required for the Decisions API)
-    client = genai.Client(http_options={"api_version": "v1beta"})
+    client = genai.Client(api_key=_get_api_key("GEMINI_API_KEY"), http_options={"api_version": "v1beta"})
 
     try:
         logger.info(f"Calling decision model gemini-decision-2 with prompt length: {len(prompt)}")

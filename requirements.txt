@@ -5,3 +5,4 @@ tree_sitter
 tree_sitter_python
 openai
 docker
+keyring
