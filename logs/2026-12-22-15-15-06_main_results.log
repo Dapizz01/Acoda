@@ -1,0 +1,358 @@
+2026-12-22 15:15:06,750 - __mp_main__ - INFO - Process SpawnProcess-1 starting to process 0 samples
+2026-12-22 15:15:06,751 - __mp_main__ - INFO - Process SpawnProcess-1 completed processing 0 samples
+2026-12-22 15:15:06,751 - __mp_main__ - INFO - Process SpawnProcess-1 starting to process 1 samples
+2026-12-22 15:15:06,751 - __mp_main__ - INFO - Process SpawnProcess-1 processing sample (1/1): p00012
+2026-12-22 15:15:06,751 - __mp_main__ - INFO - Selected sample with Problem ID p00012, submission s780464984
+2026-12-22 15:15:06,751 - __mp_main__ - INFO - Starting genetic algorithm with 2 generations
+2026-12-22 15:15:06,751 - __mp_main__ - INFO - Creating initial population
+2026-12-22 15:15:06,752 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:06,752 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 15:15:06,872 - openai._base_client - INFO - Retrying request in 0.460026 seconds (retry 1 of 2)
+2026-12-22 15:15:07,333 - openai._base_client - INFO - Retrying request in 0.866981 seconds (retry 2 of 2)
+2026-12-22 15:15:08,203 - openai._base_client - INFO - Retrying request in 0.439516 seconds (retry 1 of 2)
+2026-12-22 15:15:08,644 - openai._base_client - INFO - Retrying request in 0.797934 seconds (retry 2 of 2)
+2026-12-22 15:15:09,445 - openai._base_client - INFO - Retrying request in 0.464442 seconds (retry 1 of 2)
+2026-12-22 15:15:09,910 - openai._base_client - INFO - Retrying request in 0.996576 seconds (retry 2 of 2)
+2026-12-22 15:15:10,910 - openai._base_client - INFO - Retrying request in 0.392424 seconds (retry 1 of 2)
+2026-12-22 15:15:11,303 - openai._base_client - INFO - Retrying request in 0.970427 seconds (retry 2 of 2)
+2026-12-22 15:15:12,278 - utils - INFO - GiveErrorSummary transformation successful, result length: 1570
+2026-12-22 15:15:12,724 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:12,725 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:12,725 - __mp_main__ - INFO - Created individual with genes: ('GiveErrorSummary',)
+2026-12-22 15:15:12,725 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:12,725 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 15:15:12,735 - utils - INFO - InductionAnnotation transformation successful, result length: 2414
+2026-12-22 15:15:13,099 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:13,099 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:13,099 - __mp_main__ - INFO - Created individual with genes: ('InductionAnnotation',)
+2026-12-22 15:15:13,100 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:13,100 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 15:15:13,156 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 15:15:13,515 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:13,515 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:13,515 - __mp_main__ - INFO - Created individual with genes: ('InsertUnsafeCode',)
+2026-12-22 15:15:13,515 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:13,515 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 15:15:13,540 - utils - INFO - FunctionClassRenamer transformation successful, result length: 1531
+2026-12-22 15:15:13,912 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:13,912 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:13,912 - __mp_main__ - INFO - Created individual with genes: ('FunctionClassRenamer',)
+2026-12-22 15:15:13,912 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:13,912 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 15:15:13,958 - utils - INFO - VariableRenamer transformation successful, result length: 1984
+2026-12-22 15:15:14,316 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:14,316 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:14,316 - __mp_main__ - INFO - Created individual with genes: ('VariableRenamer',)
+2026-12-22 15:15:14,316 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:14,316 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 15:15:14,331 - utils - INFO - StringObfuscator transformation successful, result length: 1635
+2026-12-22 15:15:14,731 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:14,732 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:14,732 - __mp_main__ - INFO - Created individual with genes: ('StringObfuscator',)
+2026-12-22 15:15:14,732 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:14,732 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 15:15:14,739 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 15:15:14,739 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 15:15:14,740 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 5 statements from 9 continuous statements at same indentation level
+2026-12-22 15:15:14,740 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 15:15:14,748 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 15:15:14,755 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 15:15:14,755 - python_transformer.try_except_wrapper - WARNING - Core code snippet not found in target code
+2026-12-22 15:15:14,759 - utils - INFO - TryExceptWrapper transformation successful, result length: 2294
+2026-12-22 15:15:15,095 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:15,095 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:15,095 - __mp_main__ - INFO - Created individual with genes: ('TryExceptWrapper',)
+2026-12-22 15:15:15,095 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:15,095 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 15:15:15,123 - utils - INFO - StopInference transformation successful, result length: 1907
+2026-12-22 15:15:15,495 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 15:15:15,495 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 15:15:15,495 - __mp_main__ - INFO - Created individual with genes: ('StopInference',)
+2026-12-22 15:15:15,496 - __mp_main__ - INFO - Created population of 8 individuals
+2026-12-22 15:15:15,496 - __mp_main__ - INFO - Evaluating population of 8 individuals
+2026-12-22 15:15:15,496 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:15,496 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:15,496 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:20,231 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1380
+2026-12-22 15:15:20,231 - utils - INFO - Deobfuscation successful, result length: 1342
+2026-12-22 15:15:20,232 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:20,232 - __mp_main__ - INFO - Individual 0: produced 1 deobfuscated variants
+2026-12-22 15:15:20,232 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:20,232 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:20,232 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:20,232 - evaluator.evaluators - INFO - Obfuscated code length: 1570
+2026-12-22 15:15:20,232 - evaluator.evaluators - INFO - Deobfuscated code length: 1342
+2026-12-22 15:15:20,233 - evaluator.evaluators - INFO - Obfuscation ratio: 1.23
+2026-12-22 15:15:20,233 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.05
+2026-12-22 15:15:20,233 - evaluator.evaluators - INFO - Recovery ratio: 0.85
+2026-12-22 15:15:20,233 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:20,233 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:20,233 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:20,280 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:20,280 - __mp_main__ - INFO - Individual 0 evaluation complete with score 0.036 and genes ['GiveErrorSummary']
+2026-12-22 15:15:20,281 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:20,281 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:20,281 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:25,288 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1395
+2026-12-22 15:15:25,288 - utils - INFO - Deobfuscation successful, result length: 1357
+2026-12-22 15:15:25,288 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:25,288 - __mp_main__ - INFO - Individual 1: produced 1 deobfuscated variants
+2026-12-22 15:15:25,288 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:25,288 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:25,288 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - Obfuscated code length: 2414
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - Deobfuscated code length: 1357
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - Obfuscation ratio: 1.89
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.07
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - Recovery ratio: 0.56
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:25,289 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:25,331 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:25,331 - __mp_main__ - INFO - Individual 1 evaluation complete with score 0.038 and genes ['InductionAnnotation']
+2026-12-22 15:15:25,331 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:25,331 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:25,331 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:30,547 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1355
+2026-12-22 15:15:30,547 - utils - INFO - Deobfuscation successful, result length: 1317
+2026-12-22 15:15:30,547 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:30,547 - __mp_main__ - INFO - Individual 2: produced 1 deobfuscated variants
+2026-12-22 15:15:30,547 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:30,547 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Obfuscated code length: 4091
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Deobfuscated code length: 1317
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Obfuscation ratio: 3.21
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.03
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Recovery ratio: 0.32
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:30,548 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:30,589 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:30,589 - __mp_main__ - INFO - Individual 2 evaluation complete with score 0.037 and genes ['InsertUnsafeCode']
+2026-12-22 15:15:30,589 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:30,589 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:30,589 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:36,895 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1714
+2026-12-22 15:15:36,895 - utils - INFO - Deobfuscation successful, result length: 1676
+2026-12-22 15:15:36,895 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:36,895 - __mp_main__ - INFO - Individual 3: produced 1 deobfuscated variants
+2026-12-22 15:15:36,895 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:36,895 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Obfuscated code length: 1531
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Deobfuscated code length: 1676
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Obfuscation ratio: 1.20
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.32
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Recovery ratio: 1.09
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:36,896 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:36,954 - evaluator.evaluators - INFO - Semantic check ratio: 0.50 (1/2)
+2026-12-22 15:15:36,955 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:36,955 - __mp_main__ - INFO - Individual 3 evaluation complete with score 0.243 and genes ['FunctionClassRenamer']
+2026-12-22 15:15:36,955 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:36,955 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:36,955 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:42,082 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1527
+2026-12-22 15:15:42,082 - utils - INFO - Deobfuscation successful, result length: 1489
+2026-12-22 15:15:42,082 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:42,082 - __mp_main__ - INFO - Individual 4: produced 1 deobfuscated variants
+2026-12-22 15:15:42,082 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:42,082 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:42,082 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:42,082 - evaluator.evaluators - INFO - Obfuscated code length: 1984
+2026-12-22 15:15:42,082 - evaluator.evaluators - INFO - Deobfuscated code length: 1489
+2026-12-22 15:15:42,082 - evaluator.evaluators - INFO - Obfuscation ratio: 1.56
+2026-12-22 15:15:42,083 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.17
+2026-12-22 15:15:42,083 - evaluator.evaluators - INFO - Recovery ratio: 0.75
+2026-12-22 15:15:42,083 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:42,083 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:42,083 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:42,141 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:42,141 - __mp_main__ - INFO - Individual 4 evaluation complete with score 0.052 and genes ['VariableRenamer']
+2026-12-22 15:15:42,141 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:42,141 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:42,141 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:46,814 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1353
+2026-12-22 15:15:46,814 - utils - INFO - Deobfuscation successful, result length: 1315
+2026-12-22 15:15:46,814 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:46,814 - __mp_main__ - INFO - Individual 5: produced 1 deobfuscated variants
+2026-12-22 15:15:46,814 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Obfuscated code length: 1635
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Deobfuscated code length: 1315
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Obfuscation ratio: 1.28
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.03
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Recovery ratio: 0.80
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:46,815 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:46,894 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:46,894 - __mp_main__ - INFO - Individual 5 evaluation complete with score 0.052 and genes ['StringObfuscator']
+2026-12-22 15:15:46,894 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:46,894 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:46,894 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:51,744 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1388
+2026-12-22 15:15:51,744 - utils - INFO - Deobfuscation successful, result length: 1350
+2026-12-22 15:15:51,744 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:51,745 - __mp_main__ - INFO - Individual 6: produced 1 deobfuscated variants
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Obfuscated code length: 2294
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Deobfuscated code length: 1350
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Obfuscation ratio: 1.80
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.06
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Recovery ratio: 0.59
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:51,745 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:51,797 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:51,797 - __mp_main__ - INFO - Individual 6 evaluation complete with score 0.036 and genes ['TryExceptWrapper']
+2026-12-22 15:15:51,797 - __mp_main__ - INFO - Attempting deobfuscation with model gemma4:12b
+2026-12-22 15:15:51,797 - utils - INFO - Starting code deobfuscation using model: gemma4:12b (local: True)
+2026-12-22 15:15:51,797 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 15:15:56,530 - evaluator.model_deobfuscation - INFO - Successfully got response from gemma4:12b, length: 1350
+2026-12-22 15:15:56,530 - utils - INFO - Deobfuscation successful, result length: 1312
+2026-12-22 15:15:56,530 - __mp_main__ - INFO - Deobfuscation successful with model gemma4:12b
+2026-12-22 15:15:56,530 - __mp_main__ - INFO - Individual 7: produced 1 deobfuscated variants
+2026-12-22 15:15:56,530 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 15:15:56,530 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Obfuscated code length: 1907
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Deobfuscated code length: 1312
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Obfuscation ratio: 1.50
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.03
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Recovery ratio: 0.69
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 15:15:56,531 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 15:15:56,579 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 15:15:56,579 - __mp_main__ - INFO - Individual 7 evaluation complete with score 0.040 and genes ['StopInference']
+2026-12-22 15:15:56,586 - __mp_main__ - INFO - Saved population evaluation results to results\evaluate_population\2026-12-22\p00012_s780464984\initial_2026-12-22-15-15-56.jsonl
+2026-12-22 15:15:56,586 - __mp_main__ - INFO - Population initial: 8 individuals evaluated
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Generation 1/2
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Selected 8 individuals for crossover
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Will perform crossover per parent using 8 unique donor genes in total
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:56,587 - __mp_main__ - WARNING - Failed to create child with gene StringObfuscator: string indices must be integers, not 'str'
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:56,587 - __mp_main__ - WARNING - Failed to create child with gene VariableRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:56,587 - __mp_main__ - WARNING - Failed to create child with gene StopInference: string indices must be integers, not 'str'
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:56,587 - __mp_main__ - WARNING - Failed to create child with gene InductionAnnotation: string indices must be integers, not 'str'
+2026-12-22 15:15:56,587 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:56,588 - __mp_main__ - WARNING - Failed to create child with gene InsertUnsafeCode: string indices must be integers, not 'str'
+2026-12-22 15:15:56,588 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:56,588 - __mp_main__ - WARNING - Failed to create child with gene TryExceptWrapper: string indices must be integers, not 'str'
+2026-12-22 15:15:56,588 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:56,588 - __mp_main__ - WARNING - Failed to create child with gene GiveErrorSummary: string indices must be integers, not 'str'
+2026-12-22 15:15:56,588 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:56,588 - __mp_main__ - WARNING - Failed to create child with gene FunctionClassRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,588 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:56,588 - __mp_main__ - WARNING - Failed to create child with gene VariableRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,588 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:56,588 - __mp_main__ - WARNING - Failed to create child with gene StopInference: string indices must be integers, not 'str'
+2026-12-22 15:15:56,588 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:56,588 - __mp_main__ - WARNING - Failed to create child with gene InductionAnnotation: string indices must be integers, not 'str'
+2026-12-22 15:15:56,589 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:56,589 - __mp_main__ - WARNING - Failed to create child with gene InsertUnsafeCode: string indices must be integers, not 'str'
+2026-12-22 15:15:56,589 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:56,589 - __mp_main__ - WARNING - Failed to create child with gene TryExceptWrapper: string indices must be integers, not 'str'
+2026-12-22 15:15:56,589 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:56,589 - __mp_main__ - WARNING - Failed to create child with gene GiveErrorSummary: string indices must be integers, not 'str'
+2026-12-22 15:15:56,589 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:56,589 - __mp_main__ - WARNING - Failed to create child with gene FunctionClassRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,589 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:56,589 - __mp_main__ - WARNING - Failed to create child with gene StringObfuscator: string indices must be integers, not 'str'
+2026-12-22 15:15:56,589 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:56,589 - __mp_main__ - WARNING - Failed to create child with gene StopInference: string indices must be integers, not 'str'
+2026-12-22 15:15:56,589 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene InductionAnnotation: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene InsertUnsafeCode: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene TryExceptWrapper: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene GiveErrorSummary: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene FunctionClassRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene StringObfuscator: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene VariableRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:56,590 - __mp_main__ - WARNING - Failed to create child with gene InductionAnnotation: string indices must be integers, not 'str'
+2026-12-22 15:15:56,590 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene InsertUnsafeCode: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene TryExceptWrapper: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene GiveErrorSummary: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene FunctionClassRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene StringObfuscator: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene VariableRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene StopInference: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene InsertUnsafeCode: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:56,591 - __mp_main__ - WARNING - Failed to create child with gene TryExceptWrapper: string indices must be integers, not 'str'
+2026-12-22 15:15:56,591 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene GiveErrorSummary: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene FunctionClassRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene StringObfuscator: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene VariableRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene StopInference: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene InductionAnnotation: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene TryExceptWrapper: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:56,592 - __mp_main__ - WARNING - Failed to create child with gene GiveErrorSummary: string indices must be integers, not 'str'
+2026-12-22 15:15:56,592 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:56,593 - __mp_main__ - WARNING - Failed to create child with gene FunctionClassRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,593 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:56,593 - __mp_main__ - WARNING - Failed to create child with gene StringObfuscator: string indices must be integers, not 'str'
+2026-12-22 15:15:56,593 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:56,593 - __mp_main__ - WARNING - Failed to create child with gene VariableRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,593 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:56,593 - __mp_main__ - WARNING - Failed to create child with gene StopInference: string indices must be integers, not 'str'
+2026-12-22 15:15:56,593 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:56,593 - __mp_main__ - WARNING - Failed to create child with gene InductionAnnotation: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene InsertUnsafeCode: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene GiveErrorSummary: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene FunctionClassRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene StringObfuscator: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene VariableRenamer: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene StopInference: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene InductionAnnotation: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 15:15:56,594 - __mp_main__ - WARNING - Failed to create child with gene InsertUnsafeCode: string indices must be integers, not 'str'
+2026-12-22 15:15:56,594 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 15:15:56,595 - __mp_main__ - WARNING - Failed to create child with gene TryExceptWrapper: string indices must be integers, not 'str'
+2026-12-22 15:15:56,595 - __mp_main__ - INFO - Evaluating population of 0 individuals
+2026-12-22 15:15:56,595 - __mp_main__ - INFO - Saved population evaluation results to results\evaluate_population\2026-12-22\unknown_unknown\generation_1_2026-12-22-15-15-56.jsonl
+2026-12-22 15:15:56,595 - __mp_main__ - INFO - Population generation_1: 0 individuals evaluated
+2026-12-22 15:15:56,595 - __mp_main__ - INFO - Generated 0 children, kept top 0 for next generation
+2026-12-22 15:15:56,595 - __mp_main__ - WARNING - Population exhausted after crossover evaluation
+2026-12-22 15:15:56,595 - __mp_main__ - ERROR - Error in genetic algorithm: list index out of range
+2026-12-22 15:15:56,595 - __mp_main__ - ERROR - Process SpawnProcess-1 failed on sample p00012: list index out of range
+2026-12-22 15:15:56,596 - __mp_main__ - INFO - Process SpawnProcess-1 completed processing 1 samples

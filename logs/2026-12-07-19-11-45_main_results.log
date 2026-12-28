@@ -1,0 +1,9 @@
+2026-12-07 19:11:45,435 - __mp_main__ - INFO - Process SpawnProcess-1 starting to process 1 samples
+2026-12-07 19:11:45,436 - __mp_main__ - INFO - Process SpawnProcess-1 processing sample (1/1): p00012
+2026-12-07 19:11:45,436 - __mp_main__ - INFO - Selected sample with Problem ID p00012, submission s780464984
+2026-12-07 19:11:45,436 - __mp_main__ - INFO - Starting genetic algorithm with 2 generations
+2026-12-07 19:11:45,436 - __mp_main__ - INFO - Creating initial population
+2026-12-07 19:11:45,436 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-07 19:11:45,436 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-07 19:11:45,562 - openai._base_client - INFO - Retrying request in 0.461734 seconds (retry 1 of 2)
+2026-12-07 19:11:46,025 - openai._base_client - INFO - Retrying request in 0.906666 seconds (retry 2 of 2)

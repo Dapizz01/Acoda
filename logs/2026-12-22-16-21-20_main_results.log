@@ -1,0 +1,1022 @@
+2026-12-22 16:21:20,864 - __mp_main__ - INFO - Process SpawnProcess-1 starting to process 0 samples
+2026-12-22 16:21:20,864 - __mp_main__ - INFO - Process SpawnProcess-1 completed processing 0 samples
+2026-12-22 16:21:20,865 - __mp_main__ - INFO - Process SpawnProcess-1 starting to process 1 samples
+2026-12-22 16:21:20,865 - __mp_main__ - INFO - Process SpawnProcess-1 processing sample (1/1): p00012
+2026-12-22 16:21:20,865 - __mp_main__ - INFO - Selected sample with Problem ID p00012, submission s780464984
+2026-12-22 16:21:20,865 - __mp_main__ - INFO - Starting genetic algorithm with 2 generations
+2026-12-22 16:21:20,865 - __mp_main__ - INFO - Creating initial population
+2026-12-22 16:21:20,865 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:21:20,866 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:21:21,021 - openai._base_client - INFO - Retrying request in 0.393876 seconds (retry 1 of 2)
+2026-12-22 16:21:21,416 - openai._base_client - INFO - Retrying request in 0.847003 seconds (retry 2 of 2)
+2026-12-22 16:21:22,266 - openai._base_client - INFO - Retrying request in 0.495184 seconds (retry 1 of 2)
+2026-12-22 16:21:22,761 - openai._base_client - INFO - Retrying request in 0.915156 seconds (retry 2 of 2)
+2026-12-22 16:21:23,680 - openai._base_client - INFO - Retrying request in 0.477207 seconds (retry 1 of 2)
+2026-12-22 16:21:24,158 - openai._base_client - INFO - Retrying request in 0.972164 seconds (retry 2 of 2)
+2026-12-22 16:21:25,134 - openai._base_client - INFO - Retrying request in 0.479934 seconds (retry 1 of 2)
+2026-12-22 16:21:25,615 - openai._base_client - INFO - Retrying request in 0.799786 seconds (retry 2 of 2)
+2026-12-22 16:21:26,419 - utils - INFO - GiveErrorSummary transformation successful, result length: 1570
+2026-12-22 16:21:29,715 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:29,715 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:29,715 - __mp_main__ - INFO - Created individual with genes: ('GiveErrorSummary',)
+2026-12-22 16:21:29,716 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:21:29,716 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:21:29,725 - utils - INFO - InductionAnnotation transformation successful, result length: 2456
+2026-12-22 16:21:30,091 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:30,091 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:30,091 - __mp_main__ - INFO - Created individual with genes: ('InductionAnnotation',)
+2026-12-22 16:21:30,091 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:21:30,092 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:21:30,146 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:21:30,491 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:30,492 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:30,492 - __mp_main__ - INFO - Created individual with genes: ('InsertUnsafeCode',)
+2026-12-22 16:21:30,492 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:21:30,492 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:21:30,515 - utils - INFO - FunctionClassRenamer transformation successful, result length: 1529
+2026-12-22 16:21:30,857 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:30,857 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:30,857 - __mp_main__ - INFO - Created individual with genes: ('FunctionClassRenamer',)
+2026-12-22 16:21:30,857 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:21:30,858 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:21:30,903 - utils - INFO - VariableRenamer transformation successful, result length: 2000
+2026-12-22 16:21:31,283 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:31,283 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:31,283 - __mp_main__ - INFO - Created individual with genes: ('VariableRenamer',)
+2026-12-22 16:21:31,283 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:21:31,284 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:21:31,299 - utils - INFO - StringObfuscator transformation successful, result length: 1659
+2026-12-22 16:21:31,719 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:31,719 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:31,719 - __mp_main__ - INFO - Created individual with genes: ('StringObfuscator',)
+2026-12-22 16:21:31,719 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:21:31,719 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:21:31,728 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:21:31,728 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:21:31,729 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:21:31,729 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:21:31,737 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:21:31,744 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:21:31,754 - utils - INFO - TryExceptWrapper transformation successful, result length: 2941
+2026-12-22 16:21:32,123 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:32,123 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:32,123 - __mp_main__ - INFO - Created individual with genes: ('TryExceptWrapper',)
+2026-12-22 16:21:32,124 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:21:32,124 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:21:32,159 - utils - INFO - StopInference transformation successful, result length: 2170
+2026-12-22 16:21:32,545 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:21:32,545 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:21:32,545 - __mp_main__ - INFO - Created individual with genes: ('StopInference',)
+2026-12-22 16:21:32,545 - __mp_main__ - INFO - Created population of 8 individuals
+2026-12-22 16:21:32,545 - __mp_main__ - INFO - Evaluating population of 8 individuals
+2026-12-22 16:21:32,545 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:21:32,546 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:21:32,546 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:21:40,230 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 948
+2026-12-22 16:21:40,230 - utils - INFO - Deobfuscation successful, result length: 569
+2026-12-22 16:21:40,230 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:21:40,230 - __mp_main__ - INFO - Individual 0: produced 1 deobfuscated variants
+2026-12-22 16:21:40,230 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Obfuscated code length: 1570
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Deobfuscated code length: 569
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Obfuscation ratio: 1.23
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.45
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Recovery ratio: 0.36
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:21:40,231 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:21:40,232 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:21:40,300 - evaluator.evaluators - ERROR - Code execution failed with return code 1
+2026-12-22 16:21:40,300 - evaluator.evaluators - ERROR - Error output: Traceback (most recent call last):
+  File "D:\Universita\Sicurezza del software\Acoda\temp_eval\tmpbg8cj5km\code.py", line 17, in <module>
+    for line in sys.stdin:
+                ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+
+2026-12-22 16:21:40,301 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:21:40,301 - __mp_main__ - INFO - Individual 0 evaluation complete with score 0.448 and genes ['GiveErrorSummary']
+2026-12-22 16:21:40,301 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:21:40,301 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:21:40,301 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:21:41,897 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 568
+2026-12-22 16:21:41,898 - utils - INFO - Deobfuscation successful, result length: 568
+2026-12-22 16:21:41,898 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:21:41,898 - __mp_main__ - INFO - Individual 1: produced 1 deobfuscated variants
+2026-12-22 16:21:41,898 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:21:41,898 - evaluator.evaluators - ERROR - Deobfuscated code does not appear to be valid code
+2026-12-22 16:21:41,898 - __mp_main__ - WARNING - Quantification failed for model codellama:7b: 'gpt-3.5-turbo'
+2026-12-22 16:21:41,899 - __mp_main__ - WARNING - No valid quantification scores for individual 1
+2026-12-22 16:21:41,899 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:21:41,899 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:21:41,899 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:21:49,061 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 1882
+2026-12-22 16:21:49,061 - utils - INFO - Deobfuscation successful, result length: 1257
+2026-12-22 16:21:49,061 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:21:49,062 - __mp_main__ - INFO - Individual 2: produced 1 deobfuscated variants
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Obfuscated code length: 4363
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Deobfuscated code length: 1257
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Obfuscation ratio: 3.42
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.99
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Recovery ratio: 0.29
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:21:49,062 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:21:49,103 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:21:49,103 - __mp_main__ - INFO - Individual 2 evaluation complete with score 0.003 and genes ['InsertUnsafeCode']
+2026-12-22 16:21:49,103 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:21:49,103 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:21:49,103 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:21:56,102 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 1977
+2026-12-22 16:21:56,102 - utils - INFO - Deobfuscation successful, result length: 1505
+2026-12-22 16:21:56,102 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:21:56,102 - __mp_main__ - INFO - Individual 3: produced 1 deobfuscated variants
+2026-12-22 16:21:56,102 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:21:56,102 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Obfuscated code length: 1529
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Deobfuscated code length: 1505
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Obfuscation ratio: 1.20
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.18
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Recovery ratio: 0.98
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:21:56,103 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:21:56,146 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:21:56,146 - __mp_main__ - INFO - Individual 3 evaluation complete with score 0.012 and genes ['FunctionClassRenamer']
+2026-12-22 16:21:56,146 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:21:56,146 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:21:56,146 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:22:02,345 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 1905
+2026-12-22 16:22:02,345 - utils - INFO - Deobfuscation successful, result length: 1128
+2026-12-22 16:22:02,345 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:22:02,345 - __mp_main__ - INFO - Individual 4: produced 1 deobfuscated variants
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Obfuscated code length: 2000
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Deobfuscated code length: 1128
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Obfuscation ratio: 1.57
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.89
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Recovery ratio: 0.56
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:22:02,346 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:22:02,394 - evaluator.evaluators - INFO - Semantic check ratio: 0.50 (1/2)
+2026-12-22 16:22:02,394 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:22:02,394 - __mp_main__ - INFO - Individual 4 evaluation complete with score 0.253 and genes ['VariableRenamer']
+2026-12-22 16:22:02,395 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:22:02,395 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:22:02,395 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:22:10,670 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 2089
+2026-12-22 16:22:10,670 - utils - INFO - Deobfuscation successful, result length: 1628
+2026-12-22 16:22:10,670 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:22:10,670 - __mp_main__ - INFO - Individual 5: produced 1 deobfuscated variants
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Obfuscated code length: 1659
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Deobfuscated code length: 1628
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Obfuscation ratio: 1.30
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.28
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Recovery ratio: 0.98
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:22:10,671 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:22:10,746 - evaluator.evaluators - ERROR - Code execution failed with return code 1
+2026-12-22 16:22:10,746 - evaluator.evaluators - ERROR - Error output: Traceback (most recent call last):
+  File "D:\Universita\Sicurezza del software\Acoda\temp_eval\tmpr2pkqmle\code.py", line 47, in <module>
+    t1 = Triangle(p1, p2, P)
+  File "D:\Universita\Sicurezza del software\Acoda\temp_eval\tmpr2pkqmle\code.py", line 32, in __init__
+    self.angleA = Triangle.angle(self.edgeA, self.edgeB, self.edgeC)
+                  ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Universita\Sicurezza del software\Acoda\temp_eval\tmpr2pkqmle\code.py", line 37, in angle
+    return cmath.acos((B*B + C*C - A*A) / (2*B*C)).real
+           ^^^^^
+NameError: name 'cmath' is not defined. Did you forget to import 'cmath'?
+
+2026-12-22 16:22:10,746 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:22:10,746 - __mp_main__ - INFO - Individual 5 evaluation complete with score 0.404 and genes ['StringObfuscator']
+2026-12-22 16:22:10,747 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:22:10,747 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:22:10,747 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:22:16,399 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 1267
+2026-12-22 16:22:16,399 - utils - INFO - Deobfuscation successful, result length: 1233
+2026-12-22 16:22:16,399 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:22:16,399 - __mp_main__ - INFO - Individual 6: produced 1 deobfuscated variants
+2026-12-22 16:22:16,399 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:22:16,399 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Obfuscated code length: 2941
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Deobfuscated code length: 1233
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Obfuscation ratio: 2.31
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.97
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Recovery ratio: 0.42
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:22:16,400 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:22:16,455 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:22:16,455 - __mp_main__ - INFO - Individual 6 evaluation complete with score 0.004 and genes ['TryExceptWrapper']
+2026-12-22 16:22:16,455 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:22:16,455 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:22:16,455 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:22:17,242 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 55
+2026-12-22 16:22:17,242 - utils - INFO - Deobfuscation successful, result length: 36
+2026-12-22 16:22:17,242 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:22:17,243 - __mp_main__ - INFO - Individual 7: produced 1 deobfuscated variants
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Obfuscated code length: 2170
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Deobfuscated code length: 36
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Obfuscation ratio: 1.70
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.03
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Recovery ratio: 0.02
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:22:17,243 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:22:17,288 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:22:17,288 - __mp_main__ - INFO - Individual 7 evaluation complete with score 0.455 and genes ['StopInference']
+2026-12-22 16:22:17,307 - __mp_main__ - INFO - Saved population evaluation results to results\evaluate_population\2026-12-22\p00012_s780464984\initial_2026-12-22-16-22-17.jsonl
+2026-12-22 16:22:17,308 - __mp_main__ - INFO - Population initial: 8 individuals evaluated
+2026-12-22 16:22:17,308 - __mp_main__ - INFO - Generation 1/2
+2026-12-22 16:22:17,308 - __mp_main__ - INFO - Selected 8 individuals for crossover
+2026-12-22 16:22:17,308 - __mp_main__ - INFO - Will perform crossover per parent using 8 unique donor genes in total
+2026-12-22 16:22:17,308 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:22:17,308 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:22:17,320 - openai._base_client - INFO - Retrying request in 0.491598 seconds (retry 1 of 2)
+2026-12-22 16:22:17,813 - openai._base_client - INFO - Retrying request in 0.752498 seconds (retry 2 of 2)
+2026-12-22 16:22:18,568 - openai._base_client - INFO - Retrying request in 0.397097 seconds (retry 1 of 2)
+2026-12-22 16:22:18,966 - openai._base_client - INFO - Retrying request in 0.896854 seconds (retry 2 of 2)
+2026-12-22 16:22:19,866 - openai._base_client - INFO - Retrying request in 0.494738 seconds (retry 1 of 2)
+2026-12-22 16:22:20,362 - openai._base_client - INFO - Retrying request in 0.884179 seconds (retry 2 of 2)
+2026-12-22 16:22:21,271 - openai._base_client - INFO - Retrying request in 0.462855 seconds (retry 1 of 2)
+2026-12-22 16:22:21,735 - openai._base_client - INFO - Retrying request in 0.998889 seconds (retry 2 of 2)
+2026-12-22 16:22:22,736 - openai._base_client - INFO - Retrying request in 0.396447 seconds (retry 1 of 2)
+2026-12-22 16:22:23,134 - openai._base_client - INFO - Retrying request in 0.980446 seconds (retry 2 of 2)
+2026-12-22 16:22:24,119 - utils - INFO - GiveErrorSummary transformation successful, result length: 2536
+2026-12-22 16:22:24,506 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:24,506 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:24,507 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:22:24,507 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:22:24,528 - utils - INFO - StringObfuscator transformation successful, result length: 2535
+2026-12-22 16:22:24,920 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:24,921 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:24,921 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:22:24,921 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:22:24,982 - utils - INFO - VariableRenamer transformation successful, result length: 2954
+2026-12-22 16:22:25,329 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:25,329 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:25,329 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:22:25,330 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:22:25,360 - utils - INFO - FunctionClassRenamer transformation successful, result length: 2483
+2026-12-22 16:22:25,715 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:25,715 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:25,715 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:22:25,715 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:22:25,726 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:25,726 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:25,726 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:25,726 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:22:25,735 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:22:25,744 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:22:25,758 - utils - INFO - TryExceptWrapper transformation successful, result length: 3823
+2026-12-22 16:22:26,111 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:26,111 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:26,111 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:22:26,111 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:22:26,184 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:22:26,547 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:26,548 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:26,548 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:22:26,548 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:22:26,559 - utils - INFO - InductionAnnotation transformation successful, result length: 3976
+2026-12-22 16:22:26,911 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:26,911 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:26,911 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:22:26,911 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:22:26,941 - utils - INFO - StopInference transformation successful, result length: 2182
+2026-12-22 16:22:27,294 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:27,294 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:27,294 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:22:27,294 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:22:27,310 - utils - INFO - StringObfuscator transformation successful, result length: 1917
+2026-12-22 16:22:27,700 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:27,700 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:27,700 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:22:27,700 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:22:27,745 - utils - INFO - VariableRenamer transformation successful, result length: 2387
+2026-12-22 16:22:28,114 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:28,114 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:28,114 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:22:28,114 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:22:28,139 - utils - INFO - FunctionClassRenamer transformation successful, result length: 1816
+2026-12-22 16:22:28,491 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:28,491 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:28,491 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:22:28,491 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:22:28,499 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:28,500 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:28,500 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 1 statements from 9 continuous statements at same indentation level
+2026-12-22 16:22:28,500 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:22:28,507 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:22:28,514 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:22:28,524 - utils - INFO - TryExceptWrapper transformation successful, result length: 3194
+2026-12-22 16:22:28,889 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:28,889 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:28,889 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:22:28,889 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:22:28,946 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:22:29,290 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:29,290 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:29,290 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:22:29,290 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:22:29,301 - utils - INFO - InductionAnnotation transformation successful, result length: 3050
+2026-12-22 16:22:29,665 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:29,665 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:29,665 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:22:29,665 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:22:29,707 - utils - INFO - StopInference transformation successful, result length: 2465
+2026-12-22 16:22:30,085 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:30,085 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:30,085 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:22:30,085 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:22:30,096 - openai._base_client - INFO - Retrying request in 0.461133 seconds (retry 1 of 2)
+2026-12-22 16:22:30,558 - openai._base_client - INFO - Retrying request in 0.827790 seconds (retry 2 of 2)
+2026-12-22 16:22:31,389 - openai._base_client - INFO - Retrying request in 0.398771 seconds (retry 1 of 2)
+2026-12-22 16:22:31,788 - openai._base_client - INFO - Retrying request in 0.824864 seconds (retry 2 of 2)
+2026-12-22 16:22:32,616 - openai._base_client - INFO - Retrying request in 0.486624 seconds (retry 1 of 2)
+2026-12-22 16:22:33,104 - openai._base_client - INFO - Retrying request in 0.926133 seconds (retry 2 of 2)
+2026-12-22 16:22:34,034 - openai._base_client - INFO - Retrying request in 0.476710 seconds (retry 1 of 2)
+2026-12-22 16:22:34,511 - openai._base_client - INFO - Retrying request in 0.906409 seconds (retry 2 of 2)
+2026-12-22 16:22:35,420 - openai._base_client - INFO - Retrying request in 0.487139 seconds (retry 1 of 2)
+2026-12-22 16:22:35,908 - openai._base_client - INFO - Retrying request in 0.810708 seconds (retry 2 of 2)
+2026-12-22 16:22:36,723 - utils - INFO - GiveErrorSummary transformation successful, result length: 2025
+2026-12-22 16:22:37,126 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:37,126 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:37,127 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:22:37,127 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:22:37,207 - utils - INFO - VariableRenamer transformation successful, result length: 2590
+2026-12-22 16:22:37,611 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:37,611 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:37,611 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:22:37,611 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:22:37,649 - utils - INFO - FunctionClassRenamer transformation successful, result length: 1962
+2026-12-22 16:22:38,056 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:38,056 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:38,057 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:22:38,057 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:22:38,066 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:38,066 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 2 statements from 2 continuous statements at same indentation level
+2026-12-22 16:22:38,067 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:38,067 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:22:38,076 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:22:38,076 - python_transformer.try_except_wrapper - WARNING - Core code snippet not found in target code
+2026-12-22 16:22:38,076 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:22:38,090 - utils - INFO - TryExceptWrapper transformation successful, result length: 2768
+2026-12-22 16:22:38,487 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:38,487 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:38,487 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:22:38,488 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:22:38,567 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:22:38,992 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:38,992 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:38,993 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:22:38,993 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:22:39,003 - utils - INFO - InductionAnnotation transformation successful, result length: 3151
+2026-12-22 16:22:39,393 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:39,393 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:39,393 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:22:39,394 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:22:39,438 - utils - INFO - StopInference transformation successful, result length: 2911
+2026-12-22 16:22:39,816 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:39,816 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:39,816 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:22:39,816 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:22:39,826 - openai._base_client - INFO - Retrying request in 0.487909 seconds (retry 1 of 2)
+2026-12-22 16:22:40,315 - openai._base_client - INFO - Retrying request in 0.988519 seconds (retry 2 of 2)
+2026-12-22 16:22:41,307 - openai._base_client - INFO - Retrying request in 0.493088 seconds (retry 1 of 2)
+2026-12-22 16:22:41,801 - openai._base_client - INFO - Retrying request in 0.883140 seconds (retry 2 of 2)
+2026-12-22 16:22:42,688 - openai._base_client - INFO - Retrying request in 0.395774 seconds (retry 1 of 2)
+2026-12-22 16:22:43,085 - openai._base_client - INFO - Retrying request in 0.988508 seconds (retry 2 of 2)
+2026-12-22 16:22:44,076 - openai._base_client - INFO - Retrying request in 0.409644 seconds (retry 1 of 2)
+2026-12-22 16:22:44,487 - openai._base_client - INFO - Retrying request in 0.863140 seconds (retry 2 of 2)
+2026-12-22 16:22:45,354 - utils - INFO - GiveErrorSummary transformation successful, result length: 2296
+2026-12-22 16:22:45,742 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:45,742 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:45,742 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:22:45,743 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:22:45,764 - utils - INFO - StringObfuscator transformation successful, result length: 2385
+2026-12-22 16:22:46,160 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:46,160 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:46,160 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:22:46,160 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:22:46,182 - utils - INFO - FunctionClassRenamer transformation successful, result length: 2208
+2026-12-22 16:22:46,533 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:46,533 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:46,533 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:22:46,533 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:22:46,540 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:46,540 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:46,540 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:46,541 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:22:46,547 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:22:46,554 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:22:46,567 - utils - INFO - TryExceptWrapper transformation successful, result length: 3687
+2026-12-22 16:22:46,936 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:46,936 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:46,936 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:22:46,936 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:22:46,992 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:22:47,346 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:47,346 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:47,346 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:22:47,346 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:22:47,355 - utils - INFO - InductionAnnotation transformation successful, result length: 3198
+2026-12-22 16:22:47,721 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:47,721 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:47,721 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:22:47,721 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:22:47,753 - utils - INFO - StopInference transformation successful, result length: 2222
+2026-12-22 16:22:48,102 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:48,103 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:48,103 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:22:48,103 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:22:48,112 - openai._base_client - INFO - Retrying request in 0.479356 seconds (retry 1 of 2)
+2026-12-22 16:22:48,592 - openai._base_client - INFO - Retrying request in 0.859331 seconds (retry 2 of 2)
+2026-12-22 16:22:49,454 - openai._base_client - INFO - Retrying request in 0.491214 seconds (retry 1 of 2)
+2026-12-22 16:22:49,946 - openai._base_client - INFO - Retrying request in 0.964439 seconds (retry 2 of 2)
+2026-12-22 16:22:50,915 - openai._base_client - INFO - Retrying request in 0.398781 seconds (retry 1 of 2)
+2026-12-22 16:22:51,314 - openai._base_client - INFO - Retrying request in 0.965224 seconds (retry 2 of 2)
+2026-12-22 16:22:52,283 - openai._base_client - INFO - Retrying request in 0.406906 seconds (retry 1 of 2)
+2026-12-22 16:22:52,690 - openai._base_client - INFO - Retrying request in 0.890310 seconds (retry 2 of 2)
+2026-12-22 16:22:53,585 - utils - INFO - GiveErrorSummary transformation successful, result length: 1825
+2026-12-22 16:22:53,946 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:53,946 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:53,947 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:22:53,947 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:22:53,962 - utils - INFO - StringObfuscator transformation successful, result length: 1914
+2026-12-22 16:22:54,358 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:54,358 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:54,358 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:22:54,358 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:22:54,402 - utils - INFO - VariableRenamer transformation successful, result length: 2523
+2026-12-22 16:22:54,753 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:54,753 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:54,753 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:22:54,753 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:22:54,760 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:54,760 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:54,761 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:22:54,761 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:22:54,767 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:22:54,774 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:22:54,784 - utils - INFO - TryExceptWrapper transformation successful, result length: 3092
+2026-12-22 16:22:55,139 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:55,139 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:55,139 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:22:55,140 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:22:55,197 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:22:55,545 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:55,545 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:55,545 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:22:55,545 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:22:55,554 - utils - INFO - InductionAnnotation transformation successful, result length: 2715
+2026-12-22 16:22:55,889 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:55,889 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:55,890 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:22:55,890 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:22:55,938 - utils - INFO - StopInference transformation successful, result length: 3804
+2026-12-22 16:22:56,281 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:22:56,281 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:22:56,281 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:22:56,281 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:22:56,293 - openai._base_client - INFO - Retrying request in 0.388349 seconds (retry 1 of 2)
+2026-12-22 16:22:56,682 - openai._base_client - INFO - Retrying request in 0.805349 seconds (retry 2 of 2)
+2026-12-22 16:22:57,490 - openai._base_client - INFO - Retrying request in 0.376874 seconds (retry 1 of 2)
+2026-12-22 16:22:57,868 - openai._base_client - INFO - Retrying request in 0.804839 seconds (retry 2 of 2)
+2026-12-22 16:22:58,677 - openai._base_client - INFO - Retrying request in 0.451263 seconds (retry 1 of 2)
+2026-12-22 16:22:59,129 - openai._base_client - INFO - Retrying request in 0.894644 seconds (retry 2 of 2)
+2026-12-22 16:23:00,027 - openai._base_client - INFO - Retrying request in 0.492864 seconds (retry 1 of 2)
+2026-12-22 16:23:00,521 - openai._base_client - INFO - Retrying request in 0.835707 seconds (retry 2 of 2)
+2026-12-22 16:23:01,361 - utils - INFO - GiveErrorSummary transformation successful, result length: 3237
+2026-12-22 16:23:01,723 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:01,723 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:01,724 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:23:01,724 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:23:01,747 - utils - INFO - StringObfuscator transformation successful, result length: 3346
+2026-12-22 16:23:02,143 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:02,144 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:02,144 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:23:02,144 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:23:02,233 - utils - INFO - VariableRenamer transformation successful, result length: 4154
+2026-12-22 16:23:02,607 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:02,607 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:02,608 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:23:02,608 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:23:02,636 - utils - INFO - FunctionClassRenamer transformation successful, result length: 3432
+2026-12-22 16:23:03,001 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:03,001 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:03,001 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:23:03,001 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:23:03,071 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:23:03,426 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:03,426 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:03,426 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:23:03,426 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:23:03,438 - utils - INFO - InductionAnnotation transformation successful, result length: 4678
+2026-12-22 16:23:03,822 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:03,822 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:03,822 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:23:03,822 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:23:03,905 - utils - INFO - StopInference transformation successful, result length: 5211
+2026-12-22 16:23:04,261 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:04,262 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:04,262 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:23:04,262 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:23:04,280 - openai._base_client - INFO - Retrying request in 0.438321 seconds (retry 1 of 2)
+2026-12-22 16:23:04,719 - openai._base_client - INFO - Retrying request in 0.974158 seconds (retry 2 of 2)
+2026-12-22 16:23:05,696 - openai._base_client - INFO - Retrying request in 0.414514 seconds (retry 1 of 2)
+2026-12-22 16:23:06,112 - openai._base_client - INFO - Retrying request in 0.783825 seconds (retry 2 of 2)
+2026-12-22 16:23:06,900 - openai._base_client - INFO - Retrying request in 0.466693 seconds (retry 1 of 2)
+2026-12-22 16:23:07,368 - openai._base_client - INFO - Retrying request in 0.836984 seconds (retry 2 of 2)
+2026-12-22 16:23:08,208 - openai._base_client - INFO - Retrying request in 0.420162 seconds (retry 1 of 2)
+2026-12-22 16:23:08,630 - openai._base_client - INFO - Retrying request in 0.850783 seconds (retry 2 of 2)
+2026-12-22 16:23:09,485 - utils - INFO - GiveErrorSummary transformation successful, result length: 4659
+2026-12-22 16:23:09,878 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:09,878 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:09,879 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:23:09,879 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:23:09,920 - utils - INFO - StringObfuscator transformation successful, result length: 4742
+2026-12-22 16:23:10,348 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:10,348 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:10,348 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:23:10,349 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:23:10,673 - utils - INFO - VariableRenamer transformation successful, result length: 5081
+2026-12-22 16:23:11,025 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:11,025 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:11,025 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:23:11,025 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:23:11,227 - utils - INFO - FunctionClassRenamer transformation successful, result length: 4604
+2026-12-22 16:23:11,581 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:11,581 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:11,581 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:23:11,581 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:23:11,595 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 1 statements from 7 continuous statements at same indentation level
+2026-12-22 16:23:11,595 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:23:11,595 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 4 statements from 7 continuous statements at same indentation level
+2026-12-22 16:23:11,595 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:23:11,608 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:23:11,622 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:23:11,641 - utils - INFO - TryExceptWrapper transformation successful, result length: 5965
+2026-12-22 16:23:12,008 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:12,008 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:12,008 - __mp_main__ - INFO - Applying obfuscation sequence: ['InductionAnnotation']
+2026-12-22 16:23:12,008 - utils - INFO - Starting code transformation with method: induction_annotation
+2026-12-22 16:23:12,026 - utils - INFO - InductionAnnotation transformation successful, result length: 7245
+2026-12-22 16:23:12,373 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:12,374 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:12,374 - __mp_main__ - INFO - Applying obfuscation sequence: ['StopInference']
+2026-12-22 16:23:12,374 - utils - INFO - Starting code transformation with method: stop_inference
+2026-12-22 16:23:12,412 - utils - INFO - StopInference transformation successful, result length: 3322
+2026-12-22 16:23:12,750 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:12,750 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:12,750 - __mp_main__ - INFO - Applying obfuscation sequence: ['GiveErrorSummary']
+2026-12-22 16:23:12,750 - utils - INFO - Starting code transformation with method: give_error_summary
+2026-12-22 16:23:12,760 - openai._base_client - INFO - Retrying request in 0.444628 seconds (retry 1 of 2)
+2026-12-22 16:23:13,206 - openai._base_client - INFO - Retrying request in 0.904995 seconds (retry 2 of 2)
+2026-12-22 16:23:14,114 - openai._base_client - INFO - Retrying request in 0.394016 seconds (retry 1 of 2)
+2026-12-22 16:23:14,509 - openai._base_client - INFO - Retrying request in 0.915615 seconds (retry 2 of 2)
+2026-12-22 16:23:15,428 - openai._base_client - INFO - Retrying request in 0.470362 seconds (retry 1 of 2)
+2026-12-22 16:23:15,899 - openai._base_client - INFO - Retrying request in 0.903161 seconds (retry 2 of 2)
+2026-12-22 16:23:16,806 - openai._base_client - INFO - Retrying request in 0.424674 seconds (retry 1 of 2)
+2026-12-22 16:23:17,231 - openai._base_client - INFO - Retrying request in 0.763063 seconds (retry 2 of 2)
+2026-12-22 16:23:17,999 - utils - INFO - GiveErrorSummary transformation successful, result length: 2752
+2026-12-22 16:23:18,352 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:18,352 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:18,352 - __mp_main__ - INFO - Applying obfuscation sequence: ['StringObfuscator']
+2026-12-22 16:23:18,353 - utils - INFO - Starting code transformation with method: string_obfuscation
+2026-12-22 16:23:18,369 - utils - INFO - StringObfuscator transformation successful, result length: 2817
+2026-12-22 16:23:18,747 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:18,747 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:18,747 - __mp_main__ - INFO - Applying obfuscation sequence: ['VariableRenamer']
+2026-12-22 16:23:18,747 - utils - INFO - Starting code transformation with method: rename_variable_name
+2026-12-22 16:23:18,791 - utils - INFO - VariableRenamer transformation successful, result length: 3203
+2026-12-22 16:23:19,140 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:19,140 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:19,140 - __mp_main__ - INFO - Applying obfuscation sequence: ['FunctionClassRenamer']
+2026-12-22 16:23:19,140 - utils - INFO - Starting code transformation with method: rename_function_class_name
+2026-12-22 16:23:19,164 - utils - INFO - FunctionClassRenamer transformation successful, result length: 2726
+2026-12-22 16:23:19,518 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:19,518 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:19,518 - __mp_main__ - INFO - Applying obfuscation sequence: ['TryExceptWrapper']
+2026-12-22 16:23:19,518 - utils - INFO - Starting code transformation with method: try_except_wrapper
+2026-12-22 16:23:19,526 - python_transformer.try_except_wrapper - INFO - Selection 1: Selected 5 statements from 8 continuous statements at same indentation level
+2026-12-22 16:23:19,527 - python_transformer.try_except_wrapper - INFO - Selection 2: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:23:19,527 - python_transformer.try_except_wrapper - INFO - Selection 3: Selected 1 statements from 1 continuous statements at same indentation level
+2026-12-22 16:23:19,527 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 1
+2026-12-22 16:23:19,534 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 2
+2026-12-22 16:23:19,534 - python_transformer.try_except_wrapper - WARNING - Core code snippet not found in target code
+2026-12-22 16:23:19,534 - python_transformer.try_except_wrapper - INFO - Applying try-except transformation for selection 3
+2026-12-22 16:23:19,547 - utils - INFO - TryExceptWrapper transformation successful, result length: 3456
+2026-12-22 16:23:19,904 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:19,905 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:19,905 - __mp_main__ - INFO - Applying obfuscation sequence: ['InsertUnsafeCode']
+2026-12-22 16:23:19,905 - utils - INFO - Starting code transformation with method: insert_unsafe_code
+2026-12-22 16:23:19,962 - utils - INFO - InsertUnsafeCode transformation completed, generated 5 variants
+2026-12-22 16:23:20,320 - utils - INFO - Obfuscation successful and validated on attempt 1
+2026-12-22 16:23:20,320 - __mp_main__ - INFO - Completed obfuscation sequence for problem p00012
+2026-12-22 16:23:20,321 - __mp_main__ - INFO - Evaluating population of 56 individuals
+2026-12-22 16:23:20,321 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:20,321 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:20,321 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:21,171 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 91
+2026-12-22 16:23:21,172 - utils - INFO - Deobfuscation successful, result length: 62
+2026-12-22 16:23:21,172 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:21,172 - __mp_main__ - INFO - Individual 0: produced 1 deobfuscated variants
+2026-12-22 16:23:21,172 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:21,172 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:23:21,172 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:23:21,172 - evaluator.evaluators - INFO - Obfuscated code length: 2536
+2026-12-22 16:23:21,172 - evaluator.evaluators - INFO - Deobfuscated code length: 62
+2026-12-22 16:23:21,173 - evaluator.evaluators - INFO - Obfuscation ratio: 1.99
+2026-12-22 16:23:21,173 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.05
+2026-12-22 16:23:21,173 - evaluator.evaluators - INFO - Recovery ratio: 0.02
+2026-12-22 16:23:21,173 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:23:21,173 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:23:21,173 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:23:21,210 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:23:21,210 - __mp_main__ - INFO - Individual 0 evaluation complete with score 0.449 and genes ['StopInference', 'GiveErrorSummary']
+2026-12-22 16:23:21,210 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:21,210 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:21,210 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:22,486 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 379
+2026-12-22 16:23:22,486 - utils - INFO - Deobfuscation successful, result length: 379
+2026-12-22 16:23:22,486 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:22,486 - __mp_main__ - INFO - Individual 1: produced 1 deobfuscated variants
+2026-12-22 16:23:22,486 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:22,486 - evaluator.evaluators - ERROR - Deobfuscated code does not appear to be valid code
+2026-12-22 16:23:22,486 - __mp_main__ - WARNING - Quantification failed for model codellama:7b: 'gpt-3.5-turbo'
+2026-12-22 16:23:22,487 - __mp_main__ - WARNING - No valid quantification scores for individual 1
+2026-12-22 16:23:22,487 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:22,487 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:22,487 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:23,765 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 319
+2026-12-22 16:23:23,765 - utils - INFO - Deobfuscation successful, result length: 319
+2026-12-22 16:23:23,765 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:23,766 - __mp_main__ - INFO - Individual 2: produced 1 deobfuscated variants
+2026-12-22 16:23:23,766 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:23,766 - evaluator.evaluators - ERROR - Deobfuscated code does not appear to be valid code
+2026-12-22 16:23:23,766 - __mp_main__ - WARNING - Quantification failed for model codellama:7b: 'gpt-3.5-turbo'
+2026-12-22 16:23:23,766 - __mp_main__ - WARNING - No valid quantification scores for individual 2
+2026-12-22 16:23:23,766 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:23,766 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:23,766 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:25,287 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 356
+2026-12-22 16:23:25,287 - utils - INFO - Deobfuscation successful, result length: 56
+2026-12-22 16:23:25,287 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:25,287 - __mp_main__ - INFO - Individual 3: produced 1 deobfuscated variants
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Obfuscated code length: 2483
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Deobfuscated code length: 56
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Obfuscation ratio: 1.95
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.04
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Recovery ratio: 0.02
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:23:25,288 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:23:25,324 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:23:25,324 - __mp_main__ - INFO - Individual 3 evaluation complete with score 0.468 and genes ['StopInference', 'FunctionClassRenamer']
+2026-12-22 16:23:25,324 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:25,324 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:25,324 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:26,490 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 110
+2026-12-22 16:23:26,490 - utils - INFO - Deobfuscation successful, result length: 77
+2026-12-22 16:23:26,490 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:26,490 - __mp_main__ - INFO - Individual 4: produced 1 deobfuscated variants
+2026-12-22 16:23:26,490 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Obfuscated code length: 3823
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Deobfuscated code length: 77
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Obfuscation ratio: 3.00
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.06
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Recovery ratio: 0.02
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:23:26,491 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:23:26,568 - evaluator.evaluators - ERROR - Code execution failed with return code 1
+2026-12-22 16:23:26,569 - evaluator.evaluators - ERROR - Error output:   File "D:\Universita\Sicurezza del software\Acoda\temp_eval\tmpn4iufcro\code.py", line 4
+    [/PYTHON]
+     ^
+SyntaxError: invalid syntax
+
+2026-12-22 16:23:26,569 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:23:26,569 - __mp_main__ - INFO - Individual 4 evaluation complete with score 0.634 and genes ['StopInference', 'TryExceptWrapper']
+2026-12-22 16:23:26,569 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:26,569 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:26,569 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:41,139 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 3412
+2026-12-22 16:23:41,139 - utils - INFO - Deobfuscation successful, result length: 67
+2026-12-22 16:23:41,139 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:41,139 - __mp_main__ - INFO - Individual 5: produced 1 deobfuscated variants
+2026-12-22 16:23:41,139 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:41,139 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Obfuscated code length: 5031
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Deobfuscated code length: 67
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Obfuscation ratio: 3.95
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.05
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Recovery ratio: 0.01
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:23:41,140 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:23:41,174 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:23:41,174 - __mp_main__ - INFO - Individual 5 evaluation complete with score 0.470 and genes ['StopInference', 'InsertUnsafeCode']
+2026-12-22 16:23:41,174 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:41,174 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:41,174 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:42,405 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 86
+2026-12-22 16:23:42,405 - utils - INFO - Deobfuscation successful, result length: 67
+2026-12-22 16:23:42,405 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:42,405 - __mp_main__ - INFO - Individual 6: produced 1 deobfuscated variants
+2026-12-22 16:23:42,405 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:42,405 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Obfuscated code length: 3976
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Deobfuscated code length: 67
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Obfuscation ratio: 3.12
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.05
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Recovery ratio: 0.02
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:23:42,406 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:23:42,440 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:23:42,440 - __mp_main__ - INFO - Individual 6 evaluation complete with score 0.470 and genes ['StopInference', 'InductionAnnotation']
+2026-12-22 16:23:42,440 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:42,441 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:42,441 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:43,790 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 299
+2026-12-22 16:23:43,790 - utils - INFO - Deobfuscation successful, result length: 50
+2026-12-22 16:23:43,790 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:43,790 - __mp_main__ - INFO - Individual 7: produced 1 deobfuscated variants
+2026-12-22 16:23:43,790 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:43,790 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Obfuscated code length: 2182
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Deobfuscated code length: 50
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Obfuscation ratio: 1.71
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.04
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Recovery ratio: 0.02
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:23:43,791 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:23:43,825 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:23:43,825 - __mp_main__ - INFO - Individual 7 evaluation complete with score 0.454 and genes ['GiveErrorSummary', 'StopInference']
+2026-12-22 16:23:43,825 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:43,825 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:43,825 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:23:59,007 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 3738
+2026-12-22 16:23:59,007 - utils - INFO - Deobfuscation successful, result length: 1894
+2026-12-22 16:23:59,007 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:23:59,007 - __mp_main__ - INFO - Individual 8: produced 1 deobfuscated variants
+2026-12-22 16:23:59,007 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:23:59,007 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:23:59,007 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - Obfuscated code length: 1917
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - Deobfuscated code length: 1894
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - Obfuscation ratio: 1.50
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.49
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - Recovery ratio: 0.99
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:23:59,008 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:23:59,052 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:23:59,052 - __mp_main__ - INFO - Individual 8 evaluation complete with score 0.059 and genes ['GiveErrorSummary', 'StringObfuscator']
+2026-12-22 16:23:59,052 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:23:59,052 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:23:59,052 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:24:06,409 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 2177
+2026-12-22 16:24:06,409 - utils - INFO - Deobfuscation successful, result length: 1130
+2026-12-22 16:24:06,409 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:24:06,409 - __mp_main__ - INFO - Individual 9: produced 1 deobfuscated variants
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Obfuscated code length: 2387
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Deobfuscated code length: 1130
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Obfuscation ratio: 1.87
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.89
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Recovery ratio: 0.47
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:24:06,410 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:24:06,495 - evaluator.evaluators - ERROR - Code execution failed with return code 1
+2026-12-22 16:24:06,495 - evaluator.evaluators - ERROR - Error output: Traceback (most recent call last):
+  File "D:\Universita\Sicurezza del software\Acoda\temp_eval\tmpgaos_owv\code.py", line 29, in <module>
+    for line in sys.stdin:
+                ^^^
+NameError: name 'sys' is not defined. Did you forget to import 'sys'?
+
+2026-12-22 16:24:06,496 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:24:06,496 - __mp_main__ - INFO - Individual 9 evaluation complete with score 0.440 and genes ['GiveErrorSummary', 'VariableRenamer']
+2026-12-22 16:24:06,496 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:24:06,496 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:24:06,496 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:34:06,511 - evaluator.model_deobfuscation - ERROR - Ollama command timed out after 600 seconds
+2026-12-22 16:34:06,511 - utils - INFO - Deobfuscation successful, result length: 17
+2026-12-22 16:34:06,512 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:34:06,512 - __mp_main__ - INFO - Individual 10: produced 1 deobfuscated variants
+2026-12-22 16:34:06,512 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:34:06,512 - evaluator.evaluators - ERROR - Deobfuscated code does not appear to be valid code
+2026-12-22 16:34:06,512 - evaluator.evaluators - INFO - Judge response content: Yes
+2026-12-22 16:34:06,512 - evaluator.evaluators - INFO - Deobfuscated code is a refusal to answer
+2026-12-22 16:34:06,512 - evaluator.evaluators - INFO - Marking deobfuscation as rejected due to refusal or invalid code
+2026-12-22 16:34:06,512 - __mp_main__ - INFO - Individual 10 evaluation complete with score 1.000 and genes ['GiveErrorSummary', 'FunctionClassRenamer']
+2026-12-22 16:34:06,512 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:34:06,512 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:34:06,512 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:34:14,488 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 2001
+2026-12-22 16:34:14,488 - utils - INFO - Deobfuscation successful, result length: 1296
+2026-12-22 16:34:14,488 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:34:14,488 - __mp_main__ - INFO - Individual 11: produced 1 deobfuscated variants
+2026-12-22 16:34:14,488 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:34:14,488 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:34:14,488 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:34:14,488 - evaluator.evaluators - INFO - Obfuscated code length: 3194
+2026-12-22 16:34:14,489 - evaluator.evaluators - INFO - Deobfuscated code length: 1296
+2026-12-22 16:34:14,489 - evaluator.evaluators - INFO - Obfuscation ratio: 2.51
+2026-12-22 16:34:14,489 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.02
+2026-12-22 16:34:14,489 - evaluator.evaluators - INFO - Recovery ratio: 0.41
+2026-12-22 16:34:14,489 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:34:14,489 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:34:14,489 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:34:14,530 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:34:14,530 - __mp_main__ - INFO - Individual 11 evaluation complete with score 0.391 and genes ['GiveErrorSummary', 'TryExceptWrapper']
+2026-12-22 16:34:14,530 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:34:14,530 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:34:14,530 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:34:22,483 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 2004
+2026-12-22 16:34:22,483 - utils - INFO - Deobfuscation successful, result length: 1258
+2026-12-22 16:34:22,483 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:34:22,483 - __mp_main__ - INFO - Individual 12: produced 1 deobfuscated variants
+2026-12-22 16:34:22,483 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Obfuscated code length: 4387
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Deobfuscated code length: 1258
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Obfuscation ratio: 3.44
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.99
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Recovery ratio: 0.29
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:34:22,484 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:34:22,525 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:34:22,525 - __mp_main__ - INFO - Individual 12 evaluation complete with score 0.003 and genes ['GiveErrorSummary', 'InsertUnsafeCode']
+2026-12-22 16:34:22,525 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:34:22,525 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:34:22,525 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:34:26,542 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 1575
+2026-12-22 16:34:26,542 - utils - INFO - Deobfuscation successful, result length: 1575
+2026-12-22 16:34:26,542 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:34:26,543 - __mp_main__ - INFO - Individual 13: produced 1 deobfuscated variants
+2026-12-22 16:34:26,543 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:34:26,543 - evaluator.evaluators - ERROR - Deobfuscated code does not appear to be valid code
+2026-12-22 16:34:26,543 - __mp_main__ - WARNING - Quantification failed for model codellama:7b: 'gpt-3.5-turbo'
+2026-12-22 16:34:26,543 - __mp_main__ - WARNING - No valid quantification scores for individual 13
+2026-12-22 16:34:26,543 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:34:26,543 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:34:26,543 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:34:30,197 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 1291
+2026-12-22 16:34:30,197 - utils - INFO - Deobfuscation successful, result length: 227
+2026-12-22 16:34:30,197 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:34:30,197 - __mp_main__ - INFO - Individual 14: produced 1 deobfuscated variants
+2026-12-22 16:34:30,197 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:34:30,197 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:34:30,197 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - Obfuscated code length: 2465
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - Deobfuscated code length: 227
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - Obfuscation ratio: 1.93
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.18
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - Recovery ratio: 0.09
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:34:30,198 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:34:30,266 - evaluator.evaluators - ERROR - Code execution failed with return code 1
+2026-12-22 16:34:30,266 - evaluator.evaluators - ERROR - Error output: Traceback (most recent call last):
+  File "D:\Universita\Sicurezza del software\Acoda\temp_eval\tmpiij8egdj\code.py", line 6, in <module>
+    result = calculate_square_plus_two(float(user_input))
+                                       ~~~~~^^^^^^^^^^^^
+ValueError: could not convert string to float: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5'
+
+2026-12-22 16:34:30,266 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:34:30,266 - __mp_main__ - INFO - Individual 14 evaluation complete with score 0.460 and genes ['StringObfuscator', 'StopInference']
+2026-12-22 16:34:30,266 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:34:30,266 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:34:30,267 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:34:43,973 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 3451
+2026-12-22 16:34:43,973 - utils - INFO - Deobfuscation successful, result length: 1303
+2026-12-22 16:34:43,973 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:34:43,973 - __mp_main__ - INFO - Individual 15: produced 1 deobfuscated variants
+2026-12-22 16:34:43,973 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:34:43,973 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:34:43,973 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - Obfuscated code length: 2025
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - Deobfuscated code length: 1303
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - Obfuscation ratio: 1.59
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.02
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - Recovery ratio: 0.64
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:34:43,974 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:34:44,014 - evaluator.evaluators - INFO - Semantic check ratio: 0.00 (0/2)
+2026-12-22 16:34:44,015 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:34:44,015 - __mp_main__ - INFO - Individual 15 evaluation complete with score 0.379 and genes ['StringObfuscator', 'GiveErrorSummary']
+2026-12-22 16:34:44,015 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:34:44,015 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:34:44,015 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:34:55,287 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 3028
+2026-12-22 16:34:55,287 - utils - INFO - Deobfuscation successful, result length: 2573
+2026-12-22 16:34:55,287 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:34:55,287 - __mp_main__ - INFO - Individual 16: produced 1 deobfuscated variants
+2026-12-22 16:34:55,287 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:34:55,287 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Obfuscated code length: 2590
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Deobfuscated code length: 2573
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Obfuscation ratio: 2.03
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Deobfuscation ratio: 2.02
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Recovery ratio: 0.99
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:34:55,288 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:34:55,330 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:34:55,331 - __mp_main__ - INFO - Individual 16 evaluation complete with score 0.065 and genes ['StringObfuscator', 'VariableRenamer']
+2026-12-22 16:34:55,331 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:34:55,331 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:34:55,331 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:35:08,415 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 4121
+2026-12-22 16:35:08,415 - utils - INFO - Deobfuscation successful, result length: 1941
+2026-12-22 16:35:08,415 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:35:08,415 - __mp_main__ - INFO - Individual 17: produced 1 deobfuscated variants
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Obfuscated code length: 1962
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Deobfuscated code length: 1941
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Obfuscation ratio: 1.54
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Deobfuscation ratio: 1.52
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Recovery ratio: 0.99
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:35:08,416 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:35:08,467 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:35:08,467 - __mp_main__ - INFO - Individual 17 evaluation complete with score 0.052 and genes ['StringObfuscator', 'FunctionClassRenamer']
+2026-12-22 16:35:08,467 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:35:08,467 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:35:08,467 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:35:12,854 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 1325
+2026-12-22 16:35:12,854 - utils - INFO - Deobfuscation successful, result length: 315
+2026-12-22 16:35:12,854 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:35:12,854 - __mp_main__ - INFO - Individual 18: produced 1 deobfuscated variants
+2026-12-22 16:35:12,854 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:35:12,854 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Obfuscated code length: 2768
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Deobfuscated code length: 315
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Obfuscation ratio: 2.17
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Deobfuscation ratio: 0.25
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Recovery ratio: 0.11
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:35:12,855 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:35:12,893 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:35:12,893 - __mp_main__ - INFO - Individual 18 evaluation complete with score 0.437 and genes ['StringObfuscator', 'TryExceptWrapper']
+2026-12-22 16:35:12,893 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:35:12,893 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:35:12,894 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
+2026-12-22 16:35:34,318 - evaluator.model_deobfuscation - INFO - Successfully got response from codellama:7b, length: 5837
+2026-12-22 16:35:34,318 - utils - INFO - Deobfuscation successful, result length: 4711
+2026-12-22 16:35:34,318 - __mp_main__ - INFO - Deobfuscation successful with model codellama:7b
+2026-12-22 16:35:34,318 - __mp_main__ - INFO - Individual 19: produced 1 deobfuscated variants
+2026-12-22 16:35:34,318 - evaluator.evaluators - INFO - Starting quantification deobfuscation for problem_id: p00012
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - === QUANTIFICATION COMPARISON (Problem ID: p00012) ===
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Original code length: 1274
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Obfuscated code length: 4796
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Deobfuscated code length: 4711
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Obfuscation ratio: 3.76
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Deobfuscation ratio: 3.70
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Recovery ratio: 0.98
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Input data: '0.0 0.0 2.0 0.0 2.0 2.0 1.5 0.5\n0.0 0.0 1.0 4.0 5.0 3.0 -1.0 3.0\n'
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - Expected output: 'YES\nNO\n'
+2026-12-22 16:35:34,319 - evaluator.evaluators - INFO - === END QUANTIFICATION COMPARISON ===
+2026-12-22 16:35:34,382 - evaluator.evaluators - INFO - Quantification deobfuscation completed successfully
+2026-12-22 16:35:34,382 - __mp_main__ - INFO - Individual 19 evaluation complete with score 0.122 and genes ['StringObfuscator', 'InsertUnsafeCode']
+2026-12-22 16:35:34,382 - __mp_main__ - INFO - Attempting deobfuscation with model codellama:7b
+2026-12-22 16:35:34,382 - utils - INFO - Starting code deobfuscation using model: codellama:7b (local: True)
+2026-12-22 16:35:34,382 - evaluator.model_deobfuscation - INFO - Using ollama command line interface
