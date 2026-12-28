@@ -1,0 +1,8 @@
+results/*
+!results/.gitkeep
+!results/parser.py
+logs/*
+!logs/.gitkeep
+
+__pycache__/
+.DS_Store
