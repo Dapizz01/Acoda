@@ -1,16 +1,15 @@
 import io
+import runpy
 import unittest
 from contextlib import redirect_stdout
 from unittest.mock import patch
-
-from dataset.programs import lisp
 
 
 class TestLisp(unittest.TestCase):
     def run_lisp(self, source):
         out = io.StringIO()
         with patch("sys.stdin", io.StringIO(source)), redirect_stdout(out):
-            lisp.main()
+            runpy.run_module("dataset.programs.lisp", run_name="__main__")
         return out.getvalue().strip()
 
     def test_arithmetic(self):

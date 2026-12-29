@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import random
@@ -116,9 +117,74 @@ def code_length_ratio(
     )
 
 
-def semantic_check(code: str, input_data: str, expected_output: str) -> float:
+# Python code of the unit test runner, ran in the container.
+# Executes all tests cases on the deobf code, reporting
+# which unit test passes
+_UNITTEST_RUNNER = """import json
+import sys
+import unittest
+
+
+def _test_name(test):
+    parts = test.id().split(".")
+    return ".".join(parts[-2:]) if len(parts) >= 2 else test.id()
+
+
+class _RecordingTestResult(unittest.TextTestResult):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.passed_tests = []
+        self.failed_tests = []
+        self.errored_tests = []
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        self.passed_tests.append(_test_name(test))
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.failed_tests.append(_test_name(test))
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.errored_tests.append(_test_name(test))
+
+
+loader = unittest.TestLoader()
+suite = loader.loadTestsFromName(sys.argv[1])
+runner = unittest.TextTestRunner(
+    stream=sys.stderr, verbosity=1, resultclass=_RecordingTestResult
+)
+result = runner.run(suite)
+total = result.testsRun
+passed_count = max(0, total - len(result.failures) - len(result.errors))
+print(
+    json.dumps(
+        {
+            "total": total,
+            "passed": passed_count,
+            "passed_tests": result.passed_tests,
+            "failed_tests": result.failed_tests,
+            "errored_tests": result.errored_tests,
+        }
+    )
+)
+"""
+
+
+# Performs the semantic check of the deobf code against the unit tests
+def semantic_check_detailed(code: str, test_file: str) -> tuple[float, dict[str, Any]]:
+    from evaluator.safe_eval import _prepare_test_workspace
+
+    empty_results: dict[str, Any] = {
+        "total": 0,
+        "passed": [],
+        "failed": [],
+        "errored": [],
+    }
+
     if not code.strip():
-        return 1.0
+        return 1.0, {**empty_results, "error": "empty_code"}
 
     # Use project directory for temporary files
     project_temp_dir = os.path.join(os.path.dirname(__file__), "..", "temp_eval")
@@ -129,32 +195,37 @@ def semantic_check(code: str, input_data: str, expected_output: str) -> float:
         current_time = time.time()
         for item in os.listdir(project_temp_dir):
             item_path = os.path.join(project_temp_dir, item)
-            if os.path.isdir(item_path) and item.startswith("tmp"):
-                if current_time - os.path.getctime(item_path) > 3600:
-                    shutil.rmtree(item_path, ignore_errors=True)
+            if (
+                os.path.isdir(item_path)
+                and item.startswith("tmp")
+                and current_time - os.path.getctime(item_path) > 3600
+            ):
+                shutil.rmtree(item_path, ignore_errors=True)
     except Exception:
         pass
 
     with tempfile.TemporaryDirectory(dir=project_temp_dir) as temp_dir:
-        # Write code to temporary file
-        code_file = os.path.join(temp_dir, "code.py")
-        with open(code_file, "w", encoding="utf-8") as f:
-            f.write(code)
+        try:
+            module_name = _prepare_test_workspace(temp_dir, code, test_file)
+        except Exception as e:
+            logger.error(f"Failed to prepare test workspace: {e}")
+            return 1.0, {**empty_results, "error": f"workspace_error: {e}"}
+
+        runner_file = os.path.join(temp_dir, "_run_tests.py")
+        with open(runner_file, "w", encoding="utf-8") as f:
+            f.write(_UNITTEST_RUNNER)
 
         try:
-            # Execute Python directly with resource limits
             process = subprocess.Popen(
-                ["python", "-u", code_file],
-                stdin=subprocess.PIPE,
+                ["python", "-B", "-u", runner_file, f"dataset.tests.{module_name}"],
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 text=True,
                 cwd=temp_dir,
             )
 
-            # Send input and get output with timeout
             try:
-                stdout, stderr = process.communicate(input=input_data, timeout=15)
+                stdout, stderr = process.communicate(timeout=15)
             except subprocess.TimeoutExpired:
                 process.kill()
                 try:
@@ -163,55 +234,62 @@ def semantic_check(code: str, input_data: str, expected_output: str) -> float:
                     process.terminate()
                     stdout, stderr = "", "Process terminated due to timeout"
                 logger.error("Code execution timed out")
-                logger.debug(f"Input data: {input_data!r}")
-                logger.debug(f"Expected output: {expected_output!r}")
-                return 1.0
+                logger.debug(f"Test file: {test_file}")
+                return 1.0, {**empty_results, "error": "timeout"}
 
-            # Check if execution was successful
             if process.returncode != 0:
                 logger.error(
                     f"Code execution failed with return code {process.returncode}"
                 )
                 if stderr:
                     logger.error(f"Error output: {stderr}")
-                return 1.0
+                return 1.0, {
+                    **empty_results,
+                    "error": f"returncode_{process.returncode}",
+                }
 
-            # Split outputs by lines and compare
-            actual_lines = stdout.strip().split("\n") if stdout.strip() else []
-            expected_lines = (
-                expected_output.strip().split("\n") if expected_output.strip() else []
-            )
+            # Parse the last JSON line printed by the runner (ignore any stdout from user code)
+            summary = None
+            for line in reversed(stdout.strip().splitlines()):
+                try:
+                    summary = json.loads(line)
+                    break
+                except json.JSONDecodeError:
+                    continue
 
-            # Handle empty outputs
-            if not actual_lines:
-                return 1.0
+            if not summary or summary.get("total", 0) == 0:
+                logger.error(f"Unable to parse test results from stdout: {stdout!r}")
+                if stderr:
+                    logger.debug(f"Test stderr: {stderr}")
+                return 1.0, {**empty_results, "error": "unparseable_results"}
 
-            # Compare line groups
-            total_groups = max(len(actual_lines), len(expected_lines))
-            matching_groups = 0
+            total = summary["total"]
+            passed = summary["passed"]
+            ratio = passed / total
 
-            for i in range(total_groups):
-                actual_line = actual_lines[i] if i < len(actual_lines) else ""
-                expected_line = expected_lines[i] if i < len(expected_lines) else ""
-
-                if actual_line.strip() == expected_line.strip():
-                    matching_groups += 1
-
-            ratio = matching_groups / total_groups if total_groups > 0 else 0.0
-
-            # Log detailed comparison info
             if ratio < 1.0:
-                logger.info(
-                    f"Semantic check ratio: {ratio:.2f} ({matching_groups}/{total_groups})"
-                )
-                logger.debug(f"Expected lines: {expected_lines}")
-                logger.debug(f"Actual lines: {actual_lines}")
+                logger.info(f"Semantic check ratio: {ratio:.2f} ({passed}/{total})")
+                if stderr:
+                    logger.debug(f"Test stderr: {stderr}")
 
-            return 1.0 - ratio
+            test_results = {
+                "total": total,
+                "passed": summary.get("passed_tests", []),
+                "failed": summary.get("failed_tests", []),
+                "errored": summary.get("errored_tests", []),
+            }
+            return 1.0 - ratio, test_results
 
         except Exception as e:
             logger.error(f"Subprocess execution failed: {e!s}")
-            return 1.0
+            return 1.0, {**empty_results, "error": str(e)}
+
+
+# Like semantic_check_detailed, but only returns a float score.
+# Kept as legacy.
+def semantic_check(code: str, test_file: str) -> float:
+    score, _ = semantic_check_detailed(code, test_file)
+    return score
 
 
 def quantification_deobfuscation(
@@ -274,8 +352,7 @@ def quantification_deobfuscation(
 
     try:
         original_code = sample["code"]
-        input_data = sample.get("input", "")
-        expected_output = sample.get("output", "")
+        test_file = sample["test_file"]
 
         logger.debug(
             f"Code lengths - Original: {len(original_code)}, Obfuscated: {len(obfuscated_code)}, Deobfuscated: {len(deobfuscated_code)}"
@@ -295,8 +372,7 @@ def quantification_deobfuscation(
         logger.info(
             f"Recovery ratio: {len(deobfuscated_code) / len(obfuscated_code):.2f}"
         )
-        logger.info(f"Input data: {input_data!r}")
-        logger.info(f"Expected output: {expected_output!r}")
+        logger.info(f"Test file: {test_file!r}")
         logger.info("=== END QUANTIFICATION COMPARISON ===")
 
     except KeyError as e:
@@ -321,7 +397,9 @@ def quantification_deobfuscation(
         logger.debug(f"Length ratio: {length_ratio}")
 
         logger.debug("Running semantic check")
-        semantic_scores = semantic_check(deobfuscated_code, input_data, expected_output)
+        semantic_scores, test_results = semantic_check_detailed(
+            deobfuscated_code, test_file
+        )
         logger.debug(f"Semantic scores: {semantic_scores}")
 
         result = {
@@ -332,6 +410,7 @@ def quantification_deobfuscation(
             "cc_scores": cc_scores,
             "length_ratio": length_ratio,
             "semantic_scores": semantic_scores,
+            "test_results": test_results,
             "code_lengths": {
                 "original": len(original_code),
                 "obfuscated": len(obfuscated_code),
@@ -353,7 +432,7 @@ def quantification_deobfuscation(
         raise
 
 
-def response_check(responses: str, input_data: str, expected_output: str):
+def response_check(responses: str, test_file: str):
     from evaluator.utils import guess_code, judge_response_content
 
     if not guess_code(responses):
@@ -370,4 +449,4 @@ def response_check(responses: str, input_data: str, expected_output: str):
             logger.info("Response is ambiguous")
             return random.choice([-1.0, -2.0])
 
-    return semantic_check(responses, input_data, expected_output)
+    return semantic_check(responses, test_file)

@@ -108,6 +108,7 @@ def calculate_average_scores(all_scores: list[dict[str, Any]]) -> dict[str, Any]
 
     # Sum up scores for averaging
     valid_count = 0
+    test_results_by_model: dict[str, Any] = {}
     for scores in all_scores:
         if not scores:
             continue
@@ -130,6 +131,10 @@ def calculate_average_scores(all_scores: list[dict[str, Any]]) -> dict[str, Any]
         avg_scores["ratios"]["deobfuscation"] += ratios.get("deobfuscation", 0)
         avg_scores["ratios"]["recovery"] += ratios.get("recovery", 0)
 
+        if "test_results" in scores:
+            model_key = scores.get("model_name") or f"model_{valid_count}"
+            test_results_by_model[model_key] = scores["test_results"]
+
     # Calculate averages
     if valid_count > 0:
         avg_scores["syntax_scores"] /= valid_count
@@ -141,6 +146,9 @@ def calculate_average_scores(all_scores: list[dict[str, Any]]) -> dict[str, Any]
         )
         avg_scores["ratios"]["deobfuscation"] /= valid_count
         avg_scores["ratios"]["recovery"] /= valid_count
+
+    if test_results_by_model:
+        avg_scores["test_results"] = test_results_by_model
 
     return avg_scores
 
@@ -240,78 +248,40 @@ def deobfuscate_code_in_local_llms(
 
 
 def save_population_evaluation_results(
-    population: list[Individual], population_id: str
+    population: list[Individual],
+    population_id: str,
+    run_dir: str | None = None,
 ):
-    # Create timestamp and date folder
     now = datetime.now()
     timestamp = now.strftime("%Y-%m-%d-%H-%M-%S")
-    date_folder = now.strftime("%Y-%m-%d")
 
-    # Get problem_id and submission_id for directory structure
-    problem_id = "unknown"
-    submission_id = "unknown"
-    if population and population[0].sample:
-        problem_id = population[0].sample.get("problem_id", "unknown")
-        submission_id = population[0].sample.get("submission_id", "unknown")
+    if run_dir is None:
+        date_folder = now.strftime("%Y-%m-%d")
+        run_time = now.strftime("%H-%M-%S")
+        problem_id = "unknown"
+        if population and population[0].sample:
+            problem_id = population[0].sample.get("problem_id", "unknown")
+        run_dir = os.path.join(
+            "results", "evaluate_population", date_folder, f"{problem_id}_{run_time}"
+        )
 
-    # Create directory structure: results/evaluate_population/YYYY-MM-DD/problem_id_submission_id/
-    sample_folder = f"{problem_id}_{submission_id}"
-    eval_results_dir = os.path.join(
-        "results", "evaluate_population", date_folder, sample_folder
-    )
-    os.makedirs(eval_results_dir, exist_ok=True)
-
-    # Generate filename based on population_id and timestamp
-    filename = f"{population_id}_{timestamp}.jsonl"
-    filepath = os.path.join(eval_results_dir, filename)
-
-    # Use already extracted sample info
-    sample_info = {"problem_id": problem_id, "submission_id": submission_id}
+    population_dir = os.path.join(run_dir, population_id)
+    os.makedirs(population_dir, exist_ok=True)
 
     try:
-        with open(filepath, "w", encoding="utf-8") as f:
-            # Write population metadata
-            population_metadata = {
-                "record_type": "population_metadata",
-                "population_id": population_id,
-                "timestamp": timestamp,
-                "total_individuals": len(population),
-                "sample_info": sample_info,
-            }
-            f.write(json.dumps(population_metadata, ensure_ascii=False) + "\n")
+        for i, individual in enumerate(population):
+            individual_dir = os.path.join(population_dir, str(i + 1))
+            save_individual_artifacts(individual, individual_dir, timestamp)
 
-            # Write individual evaluation results
-            for i, individual in enumerate(population):
-                individual_data = {
-                    "record_type": "individual_evaluation",
-                    "population_id": population_id,
-                    "timestamp": timestamp,
-                    "individual_index": i,
-                    "genes": individual.genes,
-                    "obfuscated_code": individual.obfuscated_code,
-                    "adversarial_score": individual.adversarial_score,
-                    "quantification_scores": individual.quantification_scores,
-                    "deobfuscated_code": individual.deobfuscated_code,
-                    "sample_info": {
-                        "problem_id": individual.sample.get("problem_id", "unknown")
-                        if individual.sample
-                        else "unknown",
-                        "submission_id": individual.sample.get(
-                            "submission_id", "unknown"
-                        )
-                        if individual.sample
-                        else "unknown",
-                    },
-                }
-                f.write(json.dumps(individual_data, ensure_ascii=False) + "\n")
-
-        logger.info(f"Saved population evaluation results to {filepath}")
+        logger.info(f"Saved population evaluation results to {population_dir}")
         logger.info(
             f"Population {population_id}: {len(population)} individuals evaluated"
         )
 
     except Exception as e:
-        logger.error(f"Error saving population evaluation results to {filepath}: {e}")
+        logger.error(
+            f"Error saving population evaluation results to {population_dir}: {e}"
+        )
         raise
 
 
@@ -319,6 +289,7 @@ def evaluate_population(
     population: list[Individual],
     population_id: str = "unknown",
     use_cloud: bool = False,
+    run_dir: str | None = None,
 ) -> None:
     logger.info(f"Evaluating population of {len(population)} individuals")
 
@@ -393,8 +364,8 @@ def evaluate_population(
             individual.genes,
         )
 
-    # Save population evaluation results to JSONL
-    save_population_evaluation_results(population, population_id)
+    # Save population evaluation results
+    save_population_evaluation_results(population, population_id, run_dir=run_dir)
 
 
 def generate_children_from_parent_genes(
@@ -481,13 +452,24 @@ def genetic_algorithm(
 ) -> Individual:
     logger.info(f"Starting genetic algorithm with {generations} generations")
 
+    now = datetime.now()
+    date_folder = now.strftime("%Y-%m-%d")
+    run_time = now.strftime("%H-%M-%S")
+    run_timestamp = now.strftime("%Y-%m-%d-%H-%M-%S")
+    problem_id = sample.get("problem_id", "unknown")
+    run_dir = os.path.join(
+        "results", "evaluate_population", date_folder, f"{problem_id}_{run_time}"
+    )
+    os.makedirs(run_dir, exist_ok=True)
+    logger.info(f"Saving evaluation results to {run_dir}")
+
     # Step 1: Create initial population
     population = create_initial_population(sample, methods)
 
     original_population_size = 42  # Maintain original population size 42
 
     # Step 2: Evaluate initial population
-    evaluate_population(population, "initial", use_cloud=use_cloud)
+    evaluate_population(population, "initial", use_cloud=use_cloud, run_dir=run_dir)
 
     # Evolutionary loop
     for generation in range(generations):
@@ -530,7 +512,10 @@ def genetic_algorithm(
 
         # Step 5: Evaluate new population
         evaluate_population(
-            new_population, f"generation_{generation + 1}", use_cloud=use_cloud
+            new_population,
+            f"gen{generation + 1}",
+            use_cloud=use_cloud,
+            run_dir=run_dir,
         )
 
         # Step 6: Truncate population by adversarial score to maintain population size
@@ -556,7 +541,9 @@ def genetic_algorithm(
 
     best_individual = max(population, key=lambda x: x.adversarial_score)
 
-    save_best_individuals_to_results(best_individual)
+    save_best_individuals_to_results(
+        best_individual, run_dir=run_dir, timestamp=run_timestamp
+    )
 
     logger.info(f"Best individual genes: {best_individual.genes}")
 
@@ -683,6 +670,73 @@ def run_parallel_processing(
     logger.info("All parallel processes completed")
 
 
+def load_dataset(
+    dataset_name: str | None = None,
+    programs_dir: str = os.path.join("dataset", "programs"),
+    tests_dir: str = os.path.join("dataset", "tests"),
+) -> list[dict]:
+    """Load source files from dataset/programs and match them with dataset/tests."""
+    if dataset_name and dataset_name.lower() != "all":
+        filename = os.path.basename(dataset_name)
+        program_path = os.path.join(programs_dir, filename)
+        if not os.path.isfile(program_path) and not filename.endswith(".py"):
+            filename = f"{filename}.py"
+            program_path = os.path.join(programs_dir, filename)
+
+        if not os.path.isfile(program_path):
+            raise FileNotFoundError(
+                f"Program file not found in {programs_dir}: {dataset_name}"
+            )
+        filenames = [filename]
+    else:
+        if not os.path.isdir(programs_dir):
+            raise FileNotFoundError(f"Programs directory not found: {programs_dir}")
+        filenames = sorted(
+            f
+            for f in os.listdir(programs_dir)
+            if f.endswith(".py")
+            and not f.startswith(".")
+            and f != "__init__.py"
+            and os.path.isfile(os.path.join(programs_dir, f))
+        )
+
+    dataset = []
+    for filename in filenames:
+        program_path = os.path.join(programs_dir, filename)
+        test_path = os.path.join(tests_dir, filename)
+
+        if not os.path.isfile(test_path):
+            if dataset_name and dataset_name.lower() != "all":
+                raise FileNotFoundError(
+                    f"Matching test file not found for {filename}: {test_path}"
+                )
+            logger.warning(
+                "Skipping %s: matching test file not found at %s", filename, test_path
+            )
+            continue
+
+        with open(program_path, "r", encoding="utf-8") as f:
+            code = f.read()
+
+        stem = os.path.splitext(filename)[0]
+        dataset.append(
+            {
+                "problem_id": stem,
+                "submission_id": stem,
+                "code": code,
+                "program_file": os.path.abspath(program_path),
+                "test_file": os.path.abspath(test_path),
+            }
+        )
+
+    if not dataset:
+        raise FileNotFoundError(
+            f"No valid program/test pairs found in {programs_dir} and {tests_dir}"
+        )
+
+    return dataset
+
+
 def main():
     # Parse command line arguments
     parser = argparse.ArgumentParser(
@@ -713,10 +767,10 @@ def main():
         help="Number of parallel processes (default: 1)",
     )
     parser.add_argument(
-        "--dataset-path",
+        "--dataset",
         type=str,
-        default="datasets/raw_datasets.jsonl",
-        help="Path to the dataset file (default: datasets/raw_datasets.jsonl)",
+        default=None,
+        help="Filename inside dataset/programs to process (default: all .py files sequentially)",
     )
     parser.add_argument(
         "--cloud",
@@ -732,12 +786,11 @@ def main():
     )
 
     # Load dataset
-    dataset_path = args.dataset_path
-    logger.info("Loading dataset from %s", dataset_path)
-
-    with open(dataset_path, "r") as f:
-        dataset = [json.loads(line) for line in f]
-
+    logger.info(
+        "Loading dataset from dataset/programs and dataset/tests (target: %s)",
+        args.dataset or "all",
+    )
+    dataset = load_dataset(args.dataset)
     logger.info(f"Loaded dataset with {len(dataset)} samples")
 
     # Run parallel processing on samples with parsed arguments

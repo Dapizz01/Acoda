@@ -87,8 +87,13 @@ python main.py --sample-count 100 --processes 1 --cloud
 | `--sample-count` | Number of samples to process               | 100                         |
 | `--generations`  | Number of GA iterations (set in `main.py`) | 2                           |
 | `--processes`    | Number of parallel worker processes        | 1                           |
-| `--dataset-path` | Path to the dataset file                   | datasets/raw_datasets.jsonl |
+| `--dataset`      | Filename inside dataset/programs to process | all (obfuscates all source files sequentially) |
 | `--cloud`        | Flag to use a cloud LLM model instead of local one | false |
+
+### Input Structure
+
+The source files and their tests are stored in the `dataset/programs/` and `dataset/tests/` directories, respectively.
+A source file and its test file must share the same filename.
 
 ### Output Structure
 

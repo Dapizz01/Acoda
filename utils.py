@@ -39,16 +39,20 @@ def apply_give_error_summary(code: str, position: int = -1) -> str:
         raise
 
 
-def apply_induction_annotation(code: str, ratio: float = 0.5) -> str:
+def apply_induction_annotation(
+    code: str, position: int = -1, ratio: float = 0.5
+) -> str:
     logger.debug(
-        f"Applying InductionAnnotation transformation, ratio: {ratio}, code length: {len(code)}"
+        f"Applying InductionAnnotation transformation, position: {position}, ratio: {ratio}, code length: {len(code)}"
     )
     if not code.strip():
         logger.warning("Empty code provided to apply_induction_annotation")
         return code
     try:
         transformer = InductionAnnotation()
-        result = transformer.insert_induction_annotations(code)
+        result = transformer.insert_induction_annotations(
+            code, position=position, ratio=ratio
+        )
         logger.info(
             f"InductionAnnotation transformation successful, result length: {len(result)}"
         )
@@ -182,8 +186,7 @@ def apply_stop_inference(
 
 
 def transform_code(sample, code: str, obfuscation_method: str, **kwargs) -> str | None:
-    input_data = sample.get("input", "")
-    expected_output = sample.get("output", "")
+    test_file = sample.get("test_file", "")
 
     logger.info(f"Starting code transformation with method: {obfuscation_method}")
     logger.debug(f"Input code length: {len(code)}")
@@ -227,10 +230,7 @@ def transform_code(sample, code: str, obfuscation_method: str, **kwargs) -> str 
                 obfuscated_code = random.choice(obfuscated_results)
             else:
                 # Handle methods with additional parameters
-                if obfuscation_method == "try_except_wrapper":
-                    entire_code = kwargs.get("entire_code", False)
-                    obfuscated_code = obfuscation_func(code, entire_code=entire_code)
-                elif obfuscation_method == "give_error_summary":
+                if obfuscation_method == "give_error_summary":
                     position = kwargs.get("position", -1)
                     obfuscated_code = obfuscation_func(code, position=position)
                 elif obfuscation_method == "induction_annotation":
@@ -252,7 +252,7 @@ def transform_code(sample, code: str, obfuscation_method: str, **kwargs) -> str 
 
             # Validate the obfuscated code using safe_eval
             logger.debug(f"Validating obfuscated code on attempt {attempt}")
-            validation_result = safe_eval(obfuscated_code, input_data, expected_output)
+            validation_result = safe_eval(obfuscated_code, test_file)
 
             if validation_result:
                 logger.info(
@@ -271,8 +271,7 @@ def transform_code(sample, code: str, obfuscation_method: str, **kwargs) -> str 
     logger.error(f"Submission_id: {sample.get('submission_id', 'unknown')}")
     logger.error(f"Failed code: {code}")
     logger.error(f"Method: {obfuscation_method}")
-    logger.error(f"Input data: {input_data}")
-    logger.error(f"Expected output: {expected_output}")
+    logger.error(f"Test file: {test_file}")
 
     return None
 
@@ -337,40 +336,93 @@ def verify_against_obfuscation(sample, obfuscated_code: str) -> bool:
     return qd
 
 
-def save_best_individuals_to_results(best_individual, results_dir: str = "results"):
+def _sanitize_filename(name: str) -> str:
+    """Replace path-unsafe characters in a model name for use in filenames."""
+    return "".join(c if c.isalnum() or c in ("-", "_", ".") else "_" for c in name)
+
+
+def save_individual_artifacts(
+    individual, individual_dir: str, timestamp: str
+) -> None:
+    """Save an individual's obfuscated code, deobfuscated code, and metadata.json."""
+    os.makedirs(individual_dir, exist_ok=True)
+
+    obfuscated_path = os.path.join(individual_dir, "obfuscated.py")
+    with open(obfuscated_path, "w", encoding="utf-8") as f:
+        f.write(individual.obfuscated_code or "")
+
+    deobfuscated = individual.deobfuscated_code or {}
+    if isinstance(deobfuscated, dict):
+        if len(deobfuscated) == 1:
+            code = next(iter(deobfuscated.values())) or ""
+            with open(
+                os.path.join(individual_dir, "deobfuscated.py"), "w", encoding="utf-8"
+            ) as f:
+                f.write(code)
+        elif len(deobfuscated) > 1:
+            for model_name, code in deobfuscated.items():
+                safe_name = _sanitize_filename(model_name)
+                with open(
+                    os.path.join(individual_dir, f"deobfuscated_{safe_name}.py"),
+                    "w",
+                    encoding="utf-8",
+                ) as f:
+                    f.write(code or "")
+        else:
+            with open(
+                os.path.join(individual_dir, "deobfuscated.py"), "w", encoding="utf-8"
+            ) as f:
+                f.write("")
+    else:
+        with open(
+            os.path.join(individual_dir, "deobfuscated.py"), "w", encoding="utf-8"
+        ) as f:
+            f.write(str(deobfuscated))
+
+    metadata = {
+        "timestamp": timestamp,
+        "genes": individual.genes,
+        "adversarial_score": individual.adversarial_score,
+        "quantification_scores": individual.quantification_scores,
+    }
+    metadata_path = os.path.join(individual_dir, "metadata.json")
+    with open(metadata_path, "w", encoding="utf-8") as f:
+        json.dump(metadata, f, indent=4, ensure_ascii=False)
+
+
+def save_best_individuals_to_results(
+    best_individual,
+    results_dir: str = "results",
+    run_dir: str | None = None,
+    timestamp: str | None = None,
+):
     if not best_individual:
         logger.warning("No individual provided to save")
         return
 
-    # Create date-based directory structure
+    from datetime import datetime
 
-    os.makedirs(results_dir, exist_ok=True)
+    now = datetime.now()
+    if timestamp is None:
+        timestamp = now.strftime("%Y-%m-%d-%H-%M-%S")
 
-    # Get sample info from best individual
     problem_id = best_individual.sample.get("problem_id", "unknown")
     submission_id = best_individual.sample.get("submission_id", "unknown")
 
-    # Generate filename based on problem_id and submission_id
-    filename = "best_individual.jsonl"
-    filepath = os.path.join(results_dir, filename)
+    if run_dir is None:
+        date_folder = now.strftime("%Y-%m-%d")
+        run_time = now.strftime("%H-%M-%S")
+        run_dir = os.path.join(
+            results_dir, "evaluate_population", date_folder, f"{problem_id}_{run_time}"
+        )
 
-    # Process the best individual and write to JSONL file
+    best_dir = os.path.join(run_dir, "best_individual")
+
     try:
-        with open(filepath, "a", encoding="utf-8") as f:
-            individual_data = {
-                "problem_id": problem_id,
-                "submission_id": submission_id,
-                "genes": best_individual.genes,
-                "obfuscated_code": best_individual.obfuscated_code,
-                "adversarial_score": best_individual.adversarial_score,
-                "quantification_scores": best_individual.quantification_scores,
-                "deobfuscated_code": best_individual.deobfuscated_code,
-            }
-            f.write(json.dumps(individual_data, ensure_ascii=False) + "\n")
-
-        logger.info(f"Saved best individual to {filepath}")
+        save_individual_artifacts(best_individual, best_dir, timestamp)
+        logger.info(f"Saved best individual to {best_dir}")
         logger.info(f"Problem ID: {problem_id}, Submission ID: {submission_id}")
 
     except Exception as e:
-        logger.error(f"Error saving best individual to {filepath}: {e}")
+        logger.error(f"Error saving best individual to {best_dir}: {e}")
         raise
