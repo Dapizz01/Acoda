@@ -1,8 +1,8 @@
-results/*
+results/evaluate_population/
 !results/.gitkeep
 !results/parser.py
 logs/*
 !logs/.gitkeep
 
-__pycache__/
+**/__pycache__/
 .DS_Store

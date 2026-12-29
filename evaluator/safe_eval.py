@@ -32,6 +32,8 @@ def _prepare_test_workspace(temp_dir: str, code: str, test_file: str) -> str:
     return module_name
 
 
+# Prepares work directory (temp_eval/<tmp>) with the code and unit tests
+# Boots up the Docker container and run the tests
 def evaluate_code_with_subprocess(code: str, test_file: str) -> bool:
     # Use project directory for temporary files instead of /tmp
     project_temp_dir = os.path.join(os.path.dirname(__file__), "..", "temp_eval")
@@ -76,16 +78,16 @@ def evaluate_code_with_subprocess(code: str, test_file: str) -> bool:
                 "--cpus=1.0",
                 "--network=none",  # Disable network access for security
                 "-v",
-                f"{temp_dir}:/app",
+                f"{temp_dir}:/app",  # Mount in <temp_dir>/app
                 "-w",
                 "/app",
                 "python:3.9-slim",
-                "python",
-                "-B",
-                "-u",
-                "-m",
+                "python",  # Calls python3
+                "-B",  # Do not write __pycache__
+                "-u",  # Unbuffered stdin/stdout
+                "-m",  # Run stdlib unit tests
                 "unittest",
-                f"dataset.tests.{module_name}",
+                f"dataset.tests.{module_name}",  # Test module to run
             ]
 
             process = subprocess.Popen(
@@ -139,6 +141,7 @@ def evaluate_code_with_subprocess(code: str, test_file: str) -> bool:
                 pass  # Container may already be stopped, ignore errors
 
 
+# Legacy eval function, which doesn't use Docker
 def eval_local(code: str, test_file: str) -> bool:
     # Use project directory for temporary files
     project_temp_dir = os.path.join(os.path.dirname(__file__), "..", "temp_eval")
@@ -222,4 +225,6 @@ def safe_eval(code: str, test_file: str, safe_flag: bool = True) -> bool:
     if safe_flag:
         return evaluate_code_with_subprocess(code, test_file)
 
+    # safe_flag is always True in this project
+    # If Docker isn't available in the environment, set safe_flag to False
     return eval_local(code, test_file)
